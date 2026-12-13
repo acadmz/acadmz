@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AcadMZ - Modelos e Formatação Académica ABNT/APA</title>
+<title>AcadMZ - Modelos e Formatação Académica APA/ABNT</title>
 <meta name="description" content="Templates de monografia ABNT e APA, formatação e revisão académica. Receba por WhatsApp.">
-<meta property="og:title" content="AcadMZ - Modelos e Formatação Académica ABNT/APA">
-<meta property="og:description" content="Modelos Word ABNT/APA, formatação e revisão do seu trabalho. Peça pelo WhatsApp.">
+<meta property="og:title" content="AcadMZ - Modelos e Formatação Académica APA/ABNT">
+<meta property="og:description" content="Modelos Word APA/ABNT, formatação e revisão do seu trabalho. Peça pelo WhatsApp.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f2a44'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Arial' font-weight='bold' fill='%23e9b44c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <style>
@@ -146,7 +146,7 @@
       <a href="#videos">Vídeos</a>
       <a href="#gerador">Gerador de capa</a>
       <a href="#citacoes">Citações grátis</a>
-      <a href="#verificador">Verificador ABNT/APA</a>
+      <a href="#verificador">Verificador APA/ABNT</a>
       <a href="#faq">Perguntas</a>
     </nav>
     <button class="btn-carrinho" id="btnIrCarrinho" type="button">Carrinho <b id="nCarrinho">0</b></button>
@@ -155,15 +155,15 @@
 
 <div class="hero">
   <div class="wrap">
-    <h1>Monografia e trabalhos académicos <span>formatados ABNT &amp; APA</span>, prontos a entregar.</h1>
+    <h1>Monografia e trabalhos académicos <span>formatados APA &amp; ABNT</span>, prontos a entregar.</h1>
     <p>Modelos completos em Word, formatação e revisão do seu próprio texto, com entrega por WhatsApp. Escolha, pague por M-Pesa/e-Mola e receba hoje mesmo.</p>
     <div class="acoes">
       <a class="btn btn-gold" href="#produtos">Ver produtos</a>
       <a class="btn btn-line" href="#como">Como funciona</a>
     </div>
     <div class="hero-stats">
-      <div><b>Word editável</b><span>modelos completos ABNT/APA</span></div>
-      <div><b>ABNT &amp; APA</b><span>normas atualizadas</span></div>
+      <div><b>Word editável</b><span>modelos completos APA/ABNT</span></div>
+      <div><b>APA &amp; ABNT</b><span>normas atualizadas</span></div>
       <div><b>Entrega hoje</b><span>por WhatsApp/e-mail</span></div>
       <div><b>M-Pesa · e-Mola</b><span>pagamento no WhatsApp</span></div>
     </div>
@@ -238,12 +238,12 @@
 <section id="gerador" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo">Gerador de capa e folha de rosto</h2>
-    <p class="sub">Preencha <b>discente (autor), docente/orientador</b> e os restantes campos importantes - instituição, curso, título, local e ano. A folha A4 atualiza em tempo real, em formato ABNT ou APA, pronta para imprimir/guardar em PDF.</p>
+    <p class="sub">Preencha <b>discente (autor), docente/orientador</b> e os restantes campos importantes - instituição, curso, título, local e ano. A folha A4 atualiza em tempo real, em formato APA ou ABNT, pronta para imprimir/guardar em PDF.</p>
     <div class="caixa no-print">
       <div class="modos" id="modosCapa">
-        <button class="modo-btn ativo" type="button" data-modo="capa">ABNT - Capa</button>
+        <button class="modo-btn ativo" type="button" data-modo="apa">APA - Folha de título</button>
+        <button class="modo-btn" type="button" data-modo="capa">ABNT - Capa</button>
         <button class="modo-btn" type="button" data-modo="folha">ABNT - Folha de rosto</button>
-        <button class="modo-btn" type="button" data-modo="apa">APA - Folha de título</button>
       </div>
       <div class="form-grelha">
         <div><label class="campo" for="gInstituicao">Instituição de ensino</label><input class="campo" id="gInstituicao" type="text" placeholder="Nome da universidade / instituto"></div>
@@ -318,7 +318,7 @@
           <option value="urgente24" data-mult="1.5">Urgente 24h (+50%)</option>
         </select>
         <label class="campo" for="notas">Notas (opcional)</label>
-        <textarea class="campo" id="notas" rows="3" placeholder="Norma (ABNT/APA), prazo, observações..."></textarea>
+        <textarea class="campo" id="notas" rows="3" placeholder="Norma (APA/ABNT), prazo, observações..."></textarea>
         <button class="btn btn-whats" id="btnWhats" type="button" disabled>Enviar pedido pelo WhatsApp</button>
       </div>
     </div>
@@ -349,12 +349,12 @@
         <div class="cit-artigo escondido"><label class="campo" for="citDOI">DOI ou URL (opcional)</label><input class="campo" id="citDOI" type="text" placeholder="Ex.: https://doi.org/..."></div>
         <div class="cit-livro"><label class="campo" for="citEdicao">Edição (opcional)</label><input class="campo" id="citEdicao" type="text" placeholder="Ex.: 8. ed."></div>
       </div>
-      <label class="campo" for="citABNT">Referência ABNT</label>
-      <textarea class="campo" id="citABNT" rows="3" readonly></textarea>
-      <button class="btn btn-gold" type="button" id="btnCopiarABNT" style="background:var(--navy);color:#fff;margin-top:8px">Copiar ABNT</button>
       <label class="campo" for="citAPA">Referência APA (7.ª ed.)</label>
       <textarea class="campo" id="citAPA" rows="3" readonly></textarea>
       <button class="btn btn-gold" type="button" id="btnCopiarAPA" style="background:var(--navy);color:#fff;margin-top:8px">Copiar APA</button>
+      <label class="campo" for="citABNT">Referência ABNT</label>
+      <textarea class="campo" id="citABNT" rows="3" readonly></textarea>
+      <button class="btn btn-gold" type="button" id="btnCopiarABNT" style="background:var(--navy);color:#fff;margin-top:8px">Copiar ABNT</button>
       <p class="vazio" id="citMsg"></p>
     </div>
   </div>
@@ -362,13 +362,13 @@
 
 <section id="verificador" style="padding-top:0">
   <div class="wrap">
-    <h2 class="titulo">Verificador rápido ABNT / APA</h2>
+    <h2 class="titulo">Verificador rápido APA / ABNT</h2>
     <p class="sub">Marque o que o seu trabalho já tem. Se faltar alguma coisa, os nossos modelos tratam disso.</p>
     <div class="caixa">
       <label class="campo" for="norma">Norma</label>
       <select class="campo" id="norma" style="max-width:260px">
-        <option value="abnt">ABNT (NBR 14724)</option>
         <option value="apa">APA (7.ª edição)</option>
+        <option value="abnt">ABNT (NBR 14724)</option>
       </select>
       <div class="barra-progresso"><div id="barraProg"></div></div>
       <div id="progTexto" style="font-weight:700;color:var(--navy);margin-bottom:8px">0% concluído</div>
@@ -405,12 +405,12 @@
 <script>
 const WHATSAPP = "258849081440"; // Numero real do negocio (Moçambique, formato internacional sem +)
 const PRODUTOS = [
-  {id:1, cat:"modelos", nome:"Monografia Completa ABNT (Word)", preco:750, antigo:1500, estrela:5,
-   desc:"Modelo completo NBR 14724 com sumário automático e referências formatadas.",
-   itens:["Capa com autor (discente) e instituição","Folha de rosto com docente/orientador","Sumário automático","Citações ABNT prontas","Lista de referências"]},
   {id:2, cat:"modelos", nome:"Trabalho Académico APA 7.ª ed. (Word)", preco:750, antigo:1500, estrela:5,
    desc:"Modelo APA completo: folha de título, resumo, citações autor-data e referências.",
    itens:["Folha de título APA completa","Autor, curso e docente","Resumo e palavras-chave","Citações (autor, ano)","Referências APA"]},
+  {id:1, cat:"modelos", nome:"Monografia Completa ABNT (Word)", preco:750, antigo:1500, estrela:5,
+   desc:"Modelo completo NBR 14724 com sumário automático e referências formatadas.",
+   itens:["Capa com autor (discente) e instituição","Folha de rosto com docente/orientador","Sumário automático","Citações ABNT prontas","Lista de referências"]},
   {id:3, cat:"modelos", nome:"TCC - Estrutura Completa + Modelos", preco:1200, antigo:2400, estrela:5,
    desc:"Estrutura completa de TCC com modelo de cada capítulo para preencher.",
    itens:["Capa/folha com autor e orientador","Introdução e objetivos","Revisão de literatura","Metodologia","Resultados e conclusão"]},
@@ -426,12 +426,12 @@ const PRODUTOS = [
   {id:7, cat:"guias", nome:"Planilha Cronograma + Orçamento do TCC", preco:350, antigo:700, estrela:4,
    desc:"Planilha Excel: cronograma Gantt simples, orçamento e registo de referências.",
    itens:["Cronograma mensal","Orçamento do projeto","Fichas de leitura","Controlo de tarefas"]},
-  {id:8, cat:"servicos", nome:"Formatação ABNT do seu trabalho", preco:1500, antigo:2500, estrela:5,
-   desc:"Formatamos o SEU texto nas normas ABNT: margens, fontes, citações, referências e sumário.",
-   itens:["Até 50 páginas","Sumário automático","Referências organizadas","Revisão de entrega em 48h"]},
   {id:9, cat:"servicos", nome:"Formatação APA + Referências", preco:2000, antigo:3200, estrela:5,
    desc:"O seu trabalho em APA 7.ª ed.: citações no texto e lista de referências corretas.",
    itens:["Até 50 páginas","Citações autor-data","Referências APA completas","Folha de título APA"]},
+  {id:8, cat:"servicos", nome:"Formatação ABNT do seu trabalho", preco:1500, antigo:2500, estrela:5,
+   desc:"Formatamos o SEU texto nas normas ABNT: margens, fontes, citações, referências e sumário.",
+   itens:["Até 50 páginas","Sumário automático","Referências organizadas","Revisão de entrega em 48h"]},
   {id:10, cat:"servicos", nome:"Consultoria: Estrutura do Trabalho", preco:1500, antigo:2500, estrela:5,
    desc:"Sessão de orientação para organizar tema, problema, objetivos, capítulos e cronograma.",
    itens:["60 minutos por videochamada","Plano de trabalho escrito","Leitura de objetivos","Sugestões de fontes"]},
@@ -612,7 +612,7 @@ document.getElementById("checklist").addEventListener("change", atualizarProgres
 
 document.getElementById("rodapeWhats").textContent = "+258 " + WHATSAPP.slice(3,5) + " " + WHATSAPP.slice(5,8) + " " + WHATSAPP.slice(8);
 /* Gerador de capa / folha de rosto */
-let modoCapa = "capa";
+let modoCapa = "apa";
 const NATUREZAS = {
   tcc: "Trabalho de Conclusão de Curso apresentado como requisito parcial para obtenção do grau de Licenciatura.",
   monografia: "Monografia apresentada como requisito parcial para obtenção do grau de Licenciatura.",
