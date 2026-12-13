@@ -99,6 +99,11 @@
   footer b{color:#fff}
   .escondido{display:none}
   .whats-flutuante{position:fixed;right:16px;bottom:16px;z-index:40;background:#22b358;color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:13px 18px;box-shadow:0 8px 22px #00000040}
+  .video-destaque{max-width:400px;margin:0 auto 22px;text-align:center}
+  .videos-grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:920px;margin:0 auto}
+  .video-card{text-align:center}
+  .video-card video,.video-destaque video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--navy);box-shadow:0 8px 24px #0f2a4426}
+  .video-card figcaption,.video-destaque figcaption{font-size:14px;font-weight:700;color:var(--navy);margin-top:10px}
 
   /* Gerador de capa / folha de rosto */
   .form-grelha{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -138,6 +143,7 @@
     <nav class="menu">
       <a href="#produtos">Produtos</a>
       <a href="#como">Como funciona</a>
+      <a href="#videos">Vídeos</a>
       <a href="#gerador">Gerador de capa</a>
       <a href="#citacoes">Citações grátis</a>
       <a href="#verificador">Verificador ABNT/APA</a>
@@ -188,6 +194,43 @@
       <div class="passo"><div class="num">1</div><h3>Escolha e peça</h3><p>Adicione ao carrinho e envie o pedido pelo WhatsApp com o seu nome e o produto/serviço pretendido.</p></div>
       <div class="passo"><div class="num">2</div><h3>Pague por M-Pesa / e-Mola</h3><p>Enviamos os dados de pagamento. Modelos são pagos uma única vez; serviços de formatação têm sinal de 50%.</p></div>
       <div class="passo"><div class="num">3</div><h3>Receba e use</h3><p>Ficheiros editáveis em Word por WhatsApp/e-mail, prontos a personalizar com o seu conteúdo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="videos" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titulo">Vídeos AcadMZ</h2>
+    <p class="sub">Veja primeiro o vídeo da loja e depois os tutoriais narrados de 45 segundos. Toque no play — o vídeo só carrega quando clicar.</p>
+    <figure class="video-destaque">
+      <video controls preload="none" playsinline poster="videos/poster-promo.jpg">
+        <source src="videos/promo-acadmz.mp4" type="video/mp4">
+        O seu navegador não suporta vídeo HTML5.
+      </video>
+      <figcaption>AcadMZ — trabalhos ABNT e APA prontos a entregar (28s)</figcaption>
+    </figure>
+    <div class="videos-grelha">
+      <figure class="video-card">
+        <video controls preload="none" playsinline poster="videos/poster-sumario.jpg">
+          <source src="videos/sumario-automatico-abnt-narrado.mp4" type="video/mp4">
+          O seu navegador não suporta vídeo HTML5.
+        </video>
+        <figcaption>Sumário automático ABNT em 1 minuto</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="none" playsinline poster="videos/poster-erros.jpg">
+          <source src="videos/erros-capa-abnt-narrado.mp4" type="video/mp4">
+          O seu navegador não suporta vídeo HTML5.
+        </video>
+        <figcaption>3 erros na capa ABNT</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video controls preload="none" playsinline poster="videos/poster-apa.jpg">
+          <source src="videos/referencia-apa-30s-narrado.mp4" type="video/mp4">
+          O seu navegador não suporta vídeo HTML5.
+        </video>
+        <figcaption>Referência APA em 30 segundos</figcaption>
+      </figure>
     </div>
   </div>
 </section>
