@@ -98,6 +98,7 @@
   footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
   footer b{color:#fff}
   .escondido{display:none}
+  .whats-flutuante{position:fixed;right:16px;bottom:16px;z-index:40;background:#22b358;color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:13px 18px;box-shadow:0 8px 22px #00000040}
 
   /* Gerador de capa / folha de rosto */
   .form-grelha{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -356,6 +357,8 @@
   </div>
 </footer>
 
+<a class="whats-flutuante" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20saber%20mais%20sobre%20os%20vossos%20produtos%20e%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a>
+
 <script>
 const WHATSAPP = "258849081440"; // Numero real do negocio (Moçambique, formato internacional sem +)
 const PRODUTOS = [
@@ -389,6 +392,12 @@ const PRODUTOS = [
   {id:10, cat:"servicos", nome:"Consultoria: Estrutura do Trabalho", preco:1500, antigo:2500, estrela:5,
    desc:"Sessão de orientação para organizar tema, problema, objetivos, capítulos e cronograma.",
    itens:["60 minutos por videochamada","Plano de trabalho escrito","Leitura de objetivos","Sugestões de fontes"]},
+  {id:11, cat:"modelos", nome:"Kit Monografia ABNT Completo", preco:1190, antigo:2380, estrela:5,
+   desc:"Pacote poupança: modelo ABNT + guia de citações + planilha TCC, tudo junto.",
+   itens:["Modelo Monografia ABNT (Word)","Guia de Citações ABNT/APA","Planilha TCC (Excel)","Entrega imediata no WhatsApp"]},
+  {id:12, cat:"modelos", nome:"Kit Defesa Completo (TCC + PPT)", preco:1650, antigo:3300, estrela:5,
+   desc:"Pacote poupança para a recta final: modelo TCC + apresentação de defesa + planilha.",
+   itens:["Modelo TCC ABNT","Apresentação PPT editável","Planilha TCC (Excel)","Entrega imediata no WhatsApp"]},
 ];
 const CHECKS = {
   abnt:["Capa com nome, título, local e ano","Folha de rosto com natureza do trabalho","Sumário automático atualizado","Citações longas recuadas (4 cm)","Referências em ordem alfabética","Numeração de páginas no canto superior direito","Espaçamento 1,5 e fonte 12 pt","Elementos pré-textuais (dedicatória/agradecimentos)"] ,
