@@ -156,6 +156,7 @@
   <div class="wrap">
     <a class="logo" href="#">Acad<span>MZ</span></a>
     <nav class="menu">
+      <a href="#gerador-trabalho">Gerar trabalho</a>
       <a href="#produtos">Produtos</a>
       <a href="#como">Como funciona</a>
       <a href="#videos">Vídeos</a>
@@ -174,8 +175,8 @@
     <h1>Monografia e trabalhos académicos <span>formatados APA &amp; ABNT</span>, prontos a entregar.</h1>
     <p>Modelos completos em Word, formatação e revisão do seu próprio texto, com entrega por WhatsApp. Escolha, pague por M-Pesa/e-Mola e receba hoje mesmo.</p>
     <div class="acoes">
-      <a class="btn btn-gold" href="#produtos">Ver produtos</a>
-      <a class="btn btn-line" href="#como">Como funciona</a>
+      <a class="btn btn-gold" href="#gerador-trabalho">Gerar meu trabalho</a>
+      <a class="btn btn-line" href="#produtos">Ver produtos</a>
     </div>
     <div class="hero-stats">
       <div><b>Word editável</b><span>modelos completos APA/ABNT</span></div>
@@ -185,6 +186,72 @@
     </div>
   </div>
 </div>
+
+<section id="gerador-trabalho">
+  <div class="wrap">
+    <h2 class="titulo">Sistema gerador de trabalho completo</h2>
+    <p class="sub">Escreva o tema, problema, objetivos, metodologia e tópicos - o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.</p>
+    <div class="caixa">
+      <div class="form-grelha">
+        <div><label class="campo" for="twNorma">Norma</label>
+          <select class="campo" id="twNorma"><option value="apa">APA (7.ª edição)</option><option value="abnt">ABNT</option></select></div>
+        <div><label class="campo" for="twTipo">Tipo de trabalho</label>
+          <select class="campo" id="twTipo">
+            <option>Monografia</option><option>Trabalho de Conclusão de Curso (TCC)</option>
+            <option>Relatório de Estágio</option><option>Trabalho de Disciplina</option><option>Artigo Académico</option>
+          </select></div>
+        <div><label class="campo" for="twInstituicao">Instituição</label><input class="campo" id="twInstituicao" type="text" placeholder="Nome da universidade/instituto"></div>
+        <div><label class="campo" for="twFaculdade">Faculdade / Escola</label><input class="campo" id="twFaculdade" type="text" placeholder="Nome da faculdade/escola"></div>
+        <div><label class="campo" for="twCurso">Curso</label><input class="campo" id="twCurso" type="text" placeholder="Ex.: Licenciatura em Enfermagem"></div>
+        <div><label class="campo" for="twAutor">Discente (autor)</label><input class="campo" id="twAutor" type="text" placeholder="Nome completo do autor"></div>
+        <div><label class="campo" for="twDocente">Docente / Orientador</label><input class="campo" id="twDocente" type="text" placeholder="Ex.: Prof. Dr. Nome do Docente"></div>
+        <div><label class="campo" for="twCoorientador">Coorientador (opcional)</label><input class="campo" id="twCoorientador" type="text" placeholder="Nome do coorientador"></div>
+        <div><label class="campo" for="twTitulo">Tema / Título *</label><input class="campo" id="twTitulo" type="text" placeholder="Título do trabalho"></div>
+        <div><label class="campo" for="twSubtitulo">Subtítulo (opcional)</label><input class="campo" id="twSubtitulo" type="text" placeholder="Subtítulo, se houver"></div>
+        <div><label class="campo" for="twLocal">Local (cidade)</label><input class="campo" id="twLocal" type="text" placeholder="Ex.: Lichinga"></div>
+        <div style="display:grid;grid-template-columns:1fr 110px;gap:10px">
+          <div><label class="campo" for="twMes">Mês</label><input class="campo" id="twMes" type="text" placeholder="Ex.: Dezembro"></div>
+          <div><label class="campo" for="twAno">Ano</label><input class="campo" id="twAno" type="text" placeholder="2026" maxlength="4"></div>
+        </div>
+      </div>
+      <label class="campo" for="twProblema">Problema de investigação / descrição do que quer abordar *</label>
+      <textarea class="campo" id="twProblema" rows="3" placeholder="Descreva o problema: o que acontece, onde, quem é afetado e qual é a pergunta de investigação..."></textarea>
+      <label class="campo" for="twObjetivo">Objetivo geral *</label>
+      <input class="campo" id="twObjetivo" type="text" placeholder="Ex.: Analisar a qualidade dos serviços de saúde materno-infantil no distrito de Marrupa">
+      <label class="campo" for="twObjetivos">Objetivos específicos (um por linha)</label>
+      <textarea class="campo" id="twObjetivos" rows="3" placeholder="Caracterizar as participantes&#10;Avaliar a satisfação das utentes&#10;Propor recomendações de melhoria"></textarea>
+      <label class="campo" for="twJustificativa">Justificativa / relevância</label>
+      <textarea class="campo" id="twJustificativa" rows="3" placeholder="Porque este tema é importante e para quem..."></textarea>
+      <label class="campo" for="twTopicos">Tópicos dos capítulos de revisão (um por linha)</label>
+      <textarea class="campo" id="twTopicos" rows="3" placeholder="Conceito de qualidade em saúde&#10;Atenção pré-natal e indicadores&#10;Determinantes de acesso aos serviços"></textarea>
+      <div class="form-grelha">
+        <div><label class="campo" for="twAbordagem">Abordagem</label>
+          <select class="campo" id="twAbordagem"><option>Quantitativa</option><option>Qualitativa</option><option>Mista (quantitativa e qualitativa)</option></select></div>
+        <div><label class="campo" for="twDesenho">Tipo / desenho do estudo</label><input class="campo" id="twDesenho" type="text" placeholder="Ex.: Descritivo e exploratório, transversal"></div>
+        <div><label class="campo" for="twPopulacao">População e amostra</label><input class="campo" id="twPopulacao" type="text" placeholder="Ex.: 120 gestantes e puérperas atendidas em 2026"></div>
+        <div><label class="campo" for="twInstrumentos">Instrumentos de recolha</label><input class="campo" id="twInstrumentos" type="text" placeholder="Ex.: questionário estruturado e entrevistas"></div>
+        <div><label class="campo" for="twLocalEstudo">Local do estudo</label><input class="campo" id="twLocalEstudo" type="text" placeholder="Ex.: Unidades sanitárias de Marrupa"></div>
+        <div><label class="campo" for="twPeriodo">Período</label><input class="campo" id="twPeriodo" type="text" placeholder="Ex.: janeiro a setembro de 2026"></div>
+      </div>
+      <label class="campo" for="twResultados">Resultados (o que já encontrou — opcional)</label>
+      <textarea class="campo" id="twResultados" rows="3" placeholder="Descreva os seus resultados reais. Se deixar vazio, fica um marcador para preencher com os seus dados."></textarea>
+      <label class="campo" for="twConclusao">Conclusões / recomendações (opcional)</label>
+      <textarea class="campo" id="twConclusao" rows="3" placeholder="As suas conclusões e recomendações. Se deixar vazio, fica um marcador por objetivo."></textarea>
+      <label class="campo" for="twFontes">Fontes / referências que já tem (uma referência completa por linha)</label>
+      <textarea class="campo" id="twFontes" rows="3" placeholder="Ex.: Gil, A. C. (2008). Métodos e técnicas de pesquisa social (6a ed.). Atlas."></textarea>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="twNumerar" checked> Numerar capítulos e subsecções (1., 2.1, 2.2...)</label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-gold" id="twExemplo" type="button" style="background:var(--navy);color:#fff">Preencher exemplo</button>
+        <button class="btn btn-gold" id="twGerar" type="button">Gerar trabalho completo</button>
+        <button class="btn" id="twBaixar" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff" disabled>Baixar Word (.doc)</button>
+        <button class="btn" id="twImprimir" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff" disabled>Imprimir / PDF</button>
+      </div>
+      <p class="vazio" id="twStatus"></p>
+      <iframe id="twPreview" title="Pré-visualização do trabalho gerado" style="width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px" sandbox="allow-same-origin"></iframe>
+      <p class="vazio">O gerador monta a estrutura, o rascunho inicial a partir das suas descrições e a formatação APA/ABNT. Desenvolva cada secção com as suas fontes e dados reais antes de entregar — o trabalho final deve ser da sua autoria.</p>
+    </div>
+  </div>
+</section>
 
 <section id="produtos">
   <div class="wrap">
@@ -812,6 +879,205 @@ function copiarTexto(id){
 }
 document.getElementById("btnCopiarABNT").addEventListener("click", ()=>copiarTexto("citABNT"));
 document.getElementById("btnCopiarAPA").addEventListener("click", ()=>copiarTexto("citAPA"));
+
+/* Sistema gerador de trabalho completo (a partir dos dados do utilizador) */
+const escHtmlTW = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const twVal = id => (document.getElementById(id)?.value || "").trim();
+const twLines = id => twVal(id).split(/\n+/).map(s=>s.trim()).filter(Boolean);
+let ultimoTrabalhoHtml = "";
+
+function gerarTrabalho(){
+  const norma = twVal("twNorma") || "apa";
+  const tipo = twVal("twTipo") || "Monografia";
+  const titulo = twVal("twTitulo") || "[Título do Trabalho]";
+  const subtitulo = twVal("twSubtitulo");
+  const autor = twVal("twAutor") || "[Nome do Discente (Autor)]";
+  const docente = twVal("twDocente") || "[Nome do Docente/Orientador]";
+  const inst = twVal("twInstituicao") || "[Nome da Instituição]";
+  const fac = twVal("twFaculdade");
+  const curso = twVal("twCurso");
+  const local = twVal("twLocal") || "[Cidade]";
+  const mes = twVal("twMes");
+  const ano = twVal("twAno") || "[Ano]";
+  const problema = twVal("twProblema") || "[Descreva aqui o problema de investigação]";
+  const objetivo = twVal("twObjetivo") || "[Objetivo geral do trabalho]";
+  const objetivos = twLines("twObjetivos");
+  const justificativa = twVal("twJustificativa");
+  const topicos = twLines("twTopicos").length ? twLines("twTopicos") : ["Conceito e enquadramento do tema", "Estado da arte e autores principais", "Discussão crítica da literatura"];
+  const abordagem = twVal("twAbordagem");
+  const desenho = twVal("twDesenho");
+  const populacao = twVal("twPopulacao");
+  const instrumentos = twVal("twInstrumentos");
+  const localEstudo = twVal("twLocalEstudo");
+  const periodo = twVal("twPeriodo");
+  const resultadosTxt = twVal("twResultados");
+  const conclusaoTxt = twVal("twConclusao");
+  const fontes = twLines("twFontes");
+  const numerar = document.getElementById("twNumerar")?.checked;
+  const ehAPA = norma === "apa";
+  const tituloCompleto = titulo + (subtitulo ? ": " + subtitulo : "");
+  const numH1 = (n, t) => escHtmlTW(numerar ? (n + ". " + t) : t);
+  const numH2 = (n, m, t) => escHtmlTW(numerar ? (n + "." + m + ". " + t) : t);
+
+  const referencias = fontes.length ? fontes : (ehAPA
+    ? ["Gil, A. C. (2008). Métodos e técnicas de pesquisa social (6a ed.). Atlas.",
+       "Lakatos, E. M., & Marconi, M. A. (2017). Fundamentos de metodologia científica (8a ed.). Atlas.",
+       "Severino, A. J. (2016). Metodologia do trabalho científico (24a ed.). Cortez."]
+    : ["GIL, A. C. Métodos e técnicas de pesquisa social. 6. ed. São Paulo: Atlas, 2008.",
+       "LAKATOS, E. M.; MARCONI, M. A. Fundamentos de metodologia científica. 8. ed. São Paulo: Atlas, 2017.",
+       "SEVERINO, A. J. Metodologia do trabalho científico. 24. ed. São Paulo: Cortez, 2016."]);
+
+  const objetivosHtml = objetivos.length
+    ? objetivos.map(o=>"<p>" + escHtmlTW(o) + "</p>").join("")
+    : "<p>[Objetivo específico 1]</p><p>[Objetivo específico 2]</p><p>[Objetivo específico 3]</p>";
+
+  const topicosHtml = topicos.map((t, i)=>{
+    const m = i + 1;
+    return "<h2>" + numH2(2, m, t) + "</h2>" +
+      "<p>Este tópico aborda " + escHtmlTW(t) + " no âmbito de " + escHtmlTW(tituloCompleto) +
+      ". [Desenvolva esta secção com as suas leituras e citações: presente os autores, compare as perspetivas e termine com a síntese que liga o tópico ao seu problema.]</p>";
+  }).join("");
+
+  const resultadosHtml = resultadosTxt
+    ? resultadosTxt.split(/\n+/).map(p=>"<p>" + escHtmlTW(p) + "</p>").join("")
+    : "<p>[Inserir aqui os resultados reais da sua pesquisa, com tabelas/figuras numeradas e fontes dos dados]</p>";
+
+  const conclusaoHtml = conclusaoTxt
+    ? conclusaoTxt.split(/\n+/).map(p=>"<p>" + escHtmlTW(p) + "</p>").join("")
+    : "<p>Em síntese, este trabalho procurou responder ao problema formulado e atingir o objetivo de " + escHtmlTW(objetivo) +
+      ". [Complete com as conclusões por objetivo e as recomendações práticas.]</p>";
+
+  const metodoPartes = [];
+  if (localEstudo || periodo) metodoPartes.push("O estudo foi realizado em " + escHtmlTW(localEstudo || "[local do estudo]") + (periodo ? ", no período de " + escHtmlTW(periodo) : "") + ".");
+  metodoPartes.push("Quanto à abordagem, trata-se de uma investigação " + escHtmlTW(abordagem) + (desenho ? ", com desenho " + escHtmlTW(desenho).toLowerCase() : "") + ".");
+  if (populacao) metodoPartes.push("A população e amostra foram constituídas por " + escHtmlTW(populacao) + ".");
+  if (instrumentos) metodoPartes.push("Os dados foram recolhidos com recurso a " + escHtmlTW(instrumentos) + " (Apêndice A).");
+  metodoPartes.push("[Descreva o tratamento e a análise dos dados, os procedimentos de campo e as questões éticas (consentimento informado e anonimato).]");
+
+  let folhaTitulo;
+  if (ehAPA) {
+    folhaTitulo =
+      '<div class="num-pag">1</div>' +
+      '<div class="titulo-pag">' + escHtmlTW(tituloCompleto) + '</div>' +
+      '<div class="centro">' + escHtmlTW(autor) + '</div>' +
+      '<div class="centro">' + escHtmlTW(inst) + '</div>' +
+      (fac ? '<div class="centro">' + escHtmlTW(fac) + '</div>' : '') +
+      (curso ? '<div class="centro">' + escHtmlTW(curso) + '</div>' : '') +
+      '<div class="centro" style="margin-top:28px">' + escHtmlTW(docente) + '</div>' +
+      '<div class="centro">' + escHtmlTW(mes ? ((mes + " de " + ano)) : ano) + '</div>';
+  } else {
+    folhaTitulo =
+      '<div class="centro maiusc"><b>' + escHtmlTW(inst) + '</b></div>' +
+      (fac ? '<div class="centro maiusc">' + escHtmlTW(fac) + '</div>' : '') +
+      (curso ? '<div class="centro maiusc">' + escHtmlTW(curso) + '</div>' : '') +
+      '<div class="centro maiusc" style="margin-top:64px">' + escHtmlTW(autor) + '</div>' +
+      '<div class="titulo-pag maiusc">' + escHtmlTW(titulo) + '</div>' +
+      (subtitulo ? '<div class="centro">' + escHtmlTW(subtitulo) + '</div>' : '') +
+      '<div class="local-ano">' + escHtmlTW(local) + '<br>' + escHtmlTW(ano) + '</div>';
+  }
+
+  const sumarioItens = [
+    numH1(1, "Introdução"), numH1(2, "Revisão de Literatura"),
+    ...topicos.map((t,i)=>numH2(2, i+1, t)),
+    numH1(3, "Método"), numH1(4, "Resultados e Discussão"), numH1(5, "Conclusão"), "Referências", "Apêndices"
+  ];
+  const sumarioHtml = ehAPA ? "" :
+    '<h1>SUMÁRIO</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("") + '<div class="quebra"></div>';
+
+  const html =
+  "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'>" +
+  "<style>" +
+  "@page { size: A4; margin: " + (ehAPA ? "2.54cm" : "3cm 2cm 2cm 3cm") + "; }" +
+  "body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: " + (ehAPA ? "2" : "1.5") + "; color:#000; }" +
+  "p { text-align: justify; text-indent: 1.27cm; margin: 0; }" +
+  "p.sem-recuo { text-indent: 0; }" +
+  "h1 { font-size: 12pt; font-weight: bold; text-align: center; text-transform: uppercase; margin: 18pt 0 8pt 0; }" +
+  "h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: 14pt 0 6pt 0; }" +
+  ".centro { text-align: center; text-indent: 0; }" +
+  ".maiusc { text-transform: uppercase; }" +
+  ".num-pag { text-align: right; margin-bottom: 70pt; }" +
+  ".titulo-pag { text-align: center; font-weight: bold; font-size: 14pt; margin-top: 110pt; margin-bottom: 24pt; }" +
+  ".local-ano { text-align: center; text-indent: 0; margin-top: 180pt; }" +
+  ".ref { text-align: left; text-indent: -1.27cm; padding-left: 1.27cm; margin-bottom: 8pt; }" +
+  ".quebra { page-break-after: always; }" +
+  ".resumo-sem-recuo { text-indent: 0; }" +
+  "</style></head><body>" +
+  folhaTitulo +
+  '<div class="quebra"></div>' +
+  "<h1>Resumo</h1>" +
+  '<p class="resumo-sem-recuo">O presente ' + escHtmlTW(tipo.toLowerCase()) + " tem como tema: " + escHtmlTW(tituloCompleto) + ". " +
+    escHtmlTW(problema) + " O objetivo foi " + escHtmlTW(objetivo) + ". [Complete com o método, os principais resultados e a conclusão.]</p>" +
+  '<p class="sem-recuo" style="margin-left:1.27cm;text-indent:-1.27cm"><i>Palavras-chave:</i> [palavra-chave 1]. [palavra-chave 2]. [palavra-chave 3].</p>' +
+  '<div class="quebra"></div>' + sumarioHtml +
+  '<p class="centro" style="font-weight:bold">' + escHtmlTW(tituloCompleto) + "</p>" +
+  "<h1>" + numH1(1, "Introdução") + "</h1>" +
+  "<p>" + escHtmlTW(problema) + "</p>" +
+  "<p>O objetivo geral deste trabalho é " + escHtmlTW(objetivo) + ".</p>" +
+  "<p>Os objetivos específicos são:</p>" + objetivosHtml +
+  "<p>" + escHtmlTW(justificativa || "[Descreva aqui a justificativa e a relevância do tema para o contexto estudado.]") + "</p>" +
+  "<h1>" + numH1(2, "Revisão de Literatura") + "</h1>" + topicosHtml +
+  "<h1>" + numH1(3, "Método") + "</h1>" +
+  metodoPartes.map(p=>"<p>" + p + "</p>").join("") +
+  "<h1>" + numH1(4, "Resultados e Discussão") + "</h1>" + resultadosHtml +
+  "<p>[Discuta os resultados confrontando-os com os autores da revisão de literatura.]</p>" +
+  "<h1>" + numH1(5, "Conclusão") + "</h1>" + conclusaoHtml +
+  '<div class="quebra"></div>' +
+  "<h1>Referências</h1>" +
+  referencias.map(r=>'<p class="ref">' + escHtmlTW(r) + "</p>").join("") +
+  '<div class="quebra"></div>' +
+  "<h1>Apêndice A</h1>" +
+  "<p>Instrumento de recolha de dados" + (instrumentos ? " (" + escHtmlTW(instrumentos) + ")" : "") + ".</p>" +
+  "<p>[Inclua aqui o questionário/guião completo utilizado.]</p>" +
+  "<h1>Apêndice B</h1>" +
+  "<p>Modelo de termo de consentimento informado: declaração de participação voluntária, anonimato e confidencialidade, com assinatura da participante e do pesquisador.</p>" +
+  "</body></html>";
+
+  ultimoTrabalhoHtml = html;
+  document.getElementById("twPreview").srcdoc = html;
+  document.getElementById("twBaixar").disabled = false;
+  document.getElementById("twImprimir").disabled = false;
+  document.getElementById("twStatus").textContent =
+    "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ") - reveja a pré-visualização, descarregue o Word e desenvolva cada secção com o seu conteúdo.";
+}
+
+document.getElementById("twGerar").addEventListener("click", gerarTrabalho);
+document.getElementById("twBaixar").addEventListener("click", ()=>{
+  if (!ultimoTrabalhoHtml) return;
+  const blob = new Blob([ultimoTrabalhoHtml], {type: "application/msword"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const nome = (twVal("twTitulo") || "trabalho-academico").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "trabalho-academico";
+  a.href = url; a.download = nome + ".doc"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+});
+document.getElementById("twImprimir").addEventListener("click", ()=>{
+  const w = document.getElementById("twPreview").contentWindow;
+  if (w) { w.focus(); w.print(); }
+});
+document.getElementById("twExemplo").addEventListener("click", ()=>{
+  const exemplos = {
+    twInstituicao:"Universidade Exemplo de Moçambique", twFaculdade:"Faculdade de Ciências da Saúde",
+    twCurso:"Licenciatura em Enfermagem", twAutor:"Ana Maria Cossa", twDocente:"Prof. Dr. João Mário Tembe",
+    twCoorientador:"", twTitulo:"Qualidade dos Serviços de Saúde Materno-Infantil no Distrito de Marrupa",
+    twSubtitulo:"Perceção das Utentes e Desempenho dos Indicadores de Consulta Pré-Natal",
+    twLocal:"Lichinga", twMes:"Dezembro", twAno:"2026",
+    twProblema:"As utentes dos serviços materno-infantis de Marrupa enfrentam longos tempos de espera e dificuldades de comunicação, o que pode afetar a continuidade das consultas pré-natais. Qual é a perceção das utentes sobre a qualidade destes serviços?",
+    twObjetivo:"analisar a perceção das utentes sobre a qualidade dos serviços de saúde materno-infantil no distrito de Marrupa",
+    twObjetivos:"Caracterizar as participantes do estudo\nAvaliar a satisfação quanto ao acolhimento, informação e tempo de espera\nRelacionar a satisfação com os indicadores de consulta pré-natal\nPropor recomendações de melhoria para os serviços",
+    twJustificativa:"A voz das utentes permite ajustar a organização dos serviços e humanizar o atendimento, com impacto na continuidade dos cuidados maternos e infantis.",
+    twTopicos:"Conceito de qualidade em saúde\nAtenção pré-natal e indicadores de cobertura\nDeterminantes de acesso aos serviços em contexto rural\nHumanização e acolhimento\nSistemas de informação e qualidade dos dados",
+    twDesenho:"Descritivo e exploratório, transversal",
+    twPopulacao:"120 gestantes e puérperas atendidas nas unidades do distrito em 2026",
+    twInstrumentos:"questionário estruturado e entrevistas semiestruturadas",
+    twLocalEstudo:"Unidades sanitárias do distrito de Marrupa",
+    twPeriodo:"janeiro a setembro de 2026",
+    twResultados:"[Exemplo: satisfação global de 78%; acolhimento 85%; tempo de espera 61%. Substitua pelos seus resultados reais.]",
+    twConclusao:"Recomenda-se reorganizar o fluxo de utentes, reforçar a comunicação sobre tempos de espera e repetir a auscultação das utentes periodicamente.",
+    twFontes:"Gil, A. C. (2008). Métodos e técnicas de pesquisa social (6a ed.). Atlas.\nDonabedian, A. (1988). The quality of care: How can it be assessed? JAMA, 260(12), 1743–1748."
+  };
+  Object.entries(exemplos).forEach(([id,v])=>{ document.getElementById(id).value = v; });
+  gerarTrabalho();
+});
 
 desenharProdutos();
 desenharCarrinho();
