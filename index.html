@@ -162,6 +162,9 @@
       <a href="#faq">Perguntas</a>
     </nav>
     <a class="btn-carrinho" style="background:#22b358;color:#fff;text-decoration:none" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Preciso%20de%20ajuda%20com%20o%20gerador%20de%20trabalhos." target="_blank" rel="noopener">WhatsApp</a>
+    <select id="idiomaSite" aria-label="Idioma do site / Site language" style="background:#0f2a44;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:8px 10px;font-weight:700">
+      <option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option>
+    </select>
   </div>
 </header>
 
@@ -319,29 +322,11 @@
 
 <footer>
   <div class="wrap">
-    <div><b>AcadMZ</b><br>Modelos e formatação académica - Moçambique</div>
+    <div><b>AcadMZ</b><br>Gerador de trabalhos APA/ABNT - Moçambique</div>
     <div>WhatsApp: <span id="rodapeWhats">+258 84 908 1440</span><br>E-mail: <a href="mailto:cussaradigital1@gmail.com" style="color:#e9b44c">cussaradigital1@gmail.com</a></div>
-    <div>ABNT · APA · Word · PDF<br>Entrega por WhatsApp e e-mail</div>
+    <div>Português · English · Français<br>Word · PDF</div>
   </div>
 </footer>
-
-<div class="modal-fundo escondido" id="modalProduto" role="dialog" aria-modal="true" aria-labelledby="modalNome">
-  <div class="modal-card">
-    <button class="modal-fechar" id="modalFechar" type="button" aria-label="Fechar">×</button>
-    <div class="cat" id="modalCat" style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#128c4a"></div>
-    <h3 id="modalNome"></h3>
-    <div class="estrela" id="modalEstrelas"></div>
-    <p id="modalDesc" style="color:var(--mut);line-height:1.6"></p>
-    <ul id="modalItens"></ul>
-    <p style="color:var(--mut);font-size:14px">Formato: ficheiro editável entregue pelo WhatsApp após confirmação do pagamento (M-Pesa, e-Mola, transferência ou PayPal).</p>
-    <div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
-      <span class="preco" id="modalPreco" style="font-size:24px;font-weight:800;color:var(--navy)"></span>
-      <span class="preco-antigo" id="modalAntigo"></span>
-      <span class="badge" id="modalBadge">-50%</span>
-    </div>
-    <button class="btn btn-gold" id="modalAdd" type="button" style="width:100%;margin-top:16px;text-align:center">Adicionar ao carrinho</button>
-  </div>
-</div>
 
 <a class="whats-flutuante" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20saber%20mais%20sobre%20os%20vossos%20produtos%20e%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a>
 
@@ -392,7 +377,7 @@ document.getElementById("twIntervalo")?.addEventListener("change", atualizarPrec
 document.getElementById("twComplexo")?.addEventListener("change", atualizarPreco);
 document.getElementById("pgRegistar")?.addEventListener("click", ()=>{
   const pgStatus = document.getElementById("pgStatus");
-  if (!ultimoTrabalhoHtml) { pgStatus.textContent = "Primeiro clique em “Gerar trabalho completo” para ver a pré-visualização."; return; }
+  if (!ultimoTrabalhoHtml) { pgStatus.textContent = tSite("Primeiro clique em “Gerar trabalho completo” para ver a pré-visualização.", "First click “Generate complete work” to see the preview.", "Cliquez d'abord sur « Générer le travail complet » pour voir l'aperçu."); return; }
   const metodo = twVal("pgMetodo") || "M-Pesa";
   const arr = new Uint32Array(3);
   crypto.getRandomValues(arr);
@@ -400,8 +385,8 @@ document.getElementById("pgRegistar")?.addEventListener("click", ()=>{
   const valor = valorTrabalho();
   const pedido = {ref, titulo: twVal("twTitulo"), valor, metodo, ts: new Date().toISOString()};
   localStorage.setItem("acadmz_pedido", JSON.stringify(pedido));
-  document.getElementById("pgRef").textContent = "Referência do pedido: " + ref + " - " + fmtMT(valor) + " (" + metodo + ")";
-  pgStatus.textContent = "Pedido registado. Enviamos-lhe os dados da conta no WhatsApp; depois do pagamento, receberá o código de acesso desta referência.";
+  document.getElementById("pgRef").textContent = tSite("Referência do pedido: ", "Order reference: ", "Référence de la commande : ") + ref + " - " + fmtMT(valor) + " (" + metodo + ")";
+  pgStatus.textContent = tSite("Pedido registado. Enviamos-lhe os dados da conta no WhatsApp; depois do pagamento, receberá o código de acesso desta referência.", "Order registered. We will send you the account details on WhatsApp; after payment, you will receive the access code for this reference.", "Commande enregistrée. Nous vous enverrons les coordonnées du compte sur WhatsApp ; après le paiement, vous recevrez le code d'accès de cette référence.");
   const texto = "Olá AcadMZ! Quero desbloquear um trabalho gerado.\n\nReferência: " + ref + "\nTítulo: " + pedido.titulo +
     "\nValor: " + fmtMT(valor) + "\nMétodo: " + metodo + "\n\nEnviem-me os dados da conta para pagar.";
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
@@ -409,20 +394,20 @@ document.getElementById("pgRegistar")?.addEventListener("click", ()=>{
 document.getElementById("pgDesbloquear")?.addEventListener("click", async ()=>{
   const pgStatus = document.getElementById("pgStatus");
   const pedido = pedidoGuardado();
-  if (!pedido) { pgStatus.textContent = "Registe primeiro o pedido de pagamento acima."; return; }
+  if (!pedido) { pgStatus.textContent = tSite("Registe primeiro o pedido de pagamento acima.", "Register the payment order above first.", "Enregistrez d'abord la commande de paiement ci-dessus."); return; }
   const codigo = twVal("pgCodigo").toUpperCase();
-  if (!codigo) { pgStatus.textContent = "Escreva o código de acesso recebido."; return; }
+  if (!codigo) { pgStatus.textContent = tSite("Escreva o código de acesso recebido.", "Enter the access code you received.", "Saisissez le code d'accès reçu."); return; }
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(codigo));
   const hash = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
   let usados = [];
   try { usados = JSON.parse(localStorage.getItem("acadmz_codigos_usados") || "[]"); } catch(e) { usados = []; }
-  if (usados.includes(hash)) { pgStatus.textContent = "Este código já foi utilizado para descarregar um trabalho."; return; }
-  if (!CODIGOS_HASHES.includes(hash)) { pgStatus.textContent = "Código inválido. Verifique se escreveu todas as letras e números."; return; }
+  if (usados.includes(hash)) { pgStatus.textContent = tSite("Este código já foi utilizado para descarregar um trabalho.", "This code has already been used to download a work.", "Ce code a déjà été utilisé pour télécharger un travail."); return; }
+  if (!CODIGOS_HASHES.includes(hash)) { pgStatus.textContent = tSite("Código inválido. Verifique se escreveu todas as letras e números.", "Invalid code. Check that you entered all letters and numbers.", "Code invalide. Vérifiez que vous avez saisi toutes les lettres et chiffres."); return; }
   usados.push(hash);
   localStorage.setItem("acadmz_codigos_usados", JSON.stringify(usados));
   localStorage.setItem("acadmz_desbloqueio", JSON.stringify({ref: pedido.ref, hash, ts: new Date().toISOString()}));
   document.getElementById("pgCodigo").value = "";
-  pgStatus.textContent = "Código aceite. O trabalho completo está desbloqueado para descarregar (uso único).";
+  pgStatus.textContent = tSite("Código aceite. O trabalho completo está desbloqueado para descarregar (uso único).", "Code accepted. The complete work is unlocked for download (single use).", "Code accepté. Le travail complet est débloqué pour téléchargement (usage unique).");
   gerarTrabalho();
 });
 atualizarPreco();
@@ -732,10 +717,10 @@ function gerarTrabalho(){
   document.getElementById("twBaixar").disabled = !destravado;
   document.getElementById("twImprimir").disabled = !destravado;
   document.getElementById("twStatus").textContent =
-    "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ", idioma " + idioma.toUpperCase() + ") - estimativa: ~" + pagEst + " páginas" +
-    (intervaloPag ? " (intervalo pretendido: " + intervaloPag + ")" : "") +
-    " (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. " +
-    (destravado ? "Descarrega liberada para esta referência." : "Pré-visualização parcial: pague e introduza o código de acesso para ler e descarregar o trabalho completo.");
+    tSite("Trabalho gerado", "Generated work", "Travail généré") + " (" + (ehAPA ? "APA" : "ABNT") + ", idioma " + idioma.toUpperCase() + ")" + tSite(" - estimativa: ~", " - estimate: ~", " - estimation : ~") + pagEst + tSite(" páginas", " pages", " pages") +
+    (intervaloPag ? tSite(" (intervalo pretendido: ", " (target range: ", " (intervalle visé : ") + intervaloPag + ")" : "") +
+    tSite(" (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. ", " (maximum: 150) - footer pagination: cover with no number, pre-textual pages in Roman, Introduction = page 1 in Arabic and post-textual pages in Roman. ", " (maximum : 150) - pagination en pied de page : couverture sans numéro, éléments pré-textuels en romain, Introduction = page 1 en arabe et éléments post-textuels en romain. ") +
+    (destravado ? tSite("Descarrega liberada para esta referência.", "Download unlocked for this reference.", "Téléchargement débloqué pour cette référence.") : tSite("Pré-visualização parcial: pague e introduza o código de acesso para ler e descarregar o trabalho completo.", "Partial preview: pay and enter the access code to read and download the complete work.", "Aperçu partiel : payez et saisissez le code d'accès pour lire et télécharger le travail complet."));
 }
 
 document.getElementById("twGerar").addEventListener("click", gerarTrabalho);
@@ -835,7 +820,7 @@ document.getElementById("twBaixar").addEventListener("click", async ()=>{
   const statusEl = document.getElementById("twStatus");
   let blob, nomeFicheiro;
   try {
-    statusEl.textContent = "A gerar o ficheiro Word (.docx) com paginação no rodapé...";
+    statusEl.textContent = tSite("A gerar o ficheiro Word (.docx) com paginação no rodapé...", "Generating the Word (.docx) file with footer pagination...", "Génération du fichier Word (.docx) avec pagination en pied de page...");
     blob = await construirDocx();
     nomeFicheiro = nomeBase + ".docx";
   } catch(e) {
@@ -853,8 +838,8 @@ document.getElementById("twBaixar").addEventListener("click", async ()=>{
     if (ultimoTrabalhoHtml) document.getElementById("twPreview").srcdoc = previaBloqueada(ultimoTrabalhoHtml);
   }
   statusEl.textContent = nomeFicheiro.endsWith(".docx")
-    ? "Trabalho descarregado em DOCX real do Word (secções com rodapé: capa sem número, romana nos pré/pós-textuais e árabe a partir da Introdução)."
-    : "Não foi possível gerar o DOCX; descarregado Word (.doc) como reserva.";
+    ? tSite("Trabalho descarregado em DOCX real do Word (secções com rodapé: capa sem número, romana nos pré/pós-textuais e árabe a partir da Introdução).", "Work downloaded as a real Word DOCX (sections with footer: cover with no number, Roman in pre/post-textual pages and Arabic from the Introduction).", "Travail téléchargé en DOCX Word réel (sections avec pied de page : couverture sans numéro, romain dans les éléments pré/post-textuels et arabe à partir de l'introduction).")
+    : tSite("Não foi possível gerar o DOCX; descarregado Word (.doc) como reserva.", "Could not generate the DOCX; downloaded Word (.doc) as a fallback.", "Impossible de générer le DOCX ; Word (.doc) téléchargé en secours.");
 });
 document.getElementById("twImprimir").addEventListener("click", ()=>{
   const w = document.getElementById("twPreview").contentWindow;
@@ -884,6 +869,193 @@ document.getElementById("twExemplo").addEventListener("click", ()=>{
   Object.entries(exemplos).forEach(([id,v])=>{ document.getElementById(id).value = v; });
   gerarTrabalho();
 });
+
+/* Idioma da interface do site (PT/EN/FR) */
+let idiomaSiteAtual = "pt";
+const tSite = (pt, en, fr) => idiomaSiteAtual === "en" ? en : (idiomaSiteAtual === "fr" ? fr : pt);
+const TITULO_ORIGINAL = document.title;
+const TEXTOS_UI = {
+  en: {
+    "AcadMZ - Gerador de Trabalhos APA/ABNT":"AcadMZ - APA/ABNT Work Generator",
+    "Gerar trabalho":"Generate work","Como funciona":"How it works","Perguntas":"FAQ",
+    "Monografia e trabalhos académicos":"Monographs and academic works","formatados APA & ABNT":"formatted in APA & ABNT",", prontos a entregar.":", ready to submit.",
+    "Escreva o tema, o problema e os objetivos - o sistema monta o trabalho completo formatado em APA ou ABNT.":"Enter the theme, the problem and the objectives - the system builds the complete work formatted in APA or ABNT.",
+    "Gerar meu trabalho":"Generate my work","Geração imediata":"Instant generation","Word pronto a editar":"Ready-to-edit Word","paginação no rodapé":"footer pagination",
+    "Sistema gerador de trabalho completo":"Complete work generator system",
+    "Escreva o":"Enter the","tema, problema, objetivos, metodologia e tópicos":"theme, problem, objectives, methodology and topics",
+    "- o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.":"- the system builds the title page/cover, introduction, chapters, results, conclusion, references and appendices already formatted (APA by default). Then add your content, check the sources and submit.",
+    "Norma de citações e referências":"Citation and reference standard","Idioma do trabalho":"Work language",
+    "Escreva o problema e os objetivos já neste idioma.":"Write the problem and objectives already in this language.",
+    "Tipo de trabalho":"Type of work","Intervalo de páginas pretendido (máx. 150)":"Target page range (max. 150)","Complexidade":"Complexity",
+    "Instituição":"Institution","Faculdade / Escola":"Faculty / School","Curso":"Course","Discente (autor)":"Student (author)",
+    "Docente / Orientador":"Instructor / Supervisor","Coorientador (opcional)":"Co-supervisor (optional)","Tema / Título *":"Theme / Title *","Subtítulo (opcional)":"Subtitle (optional)",
+    "Local (cidade)":"Place (city)","Mês":"Month","Ano":"Year",
+    "Problema de investigação / descrição do que quer abordar *":"Research problem / description of what you want to address *",
+    "Objetivo geral *":"General objective *","Objetivos específicos (um por linha)":"Specific objectives (one per line)",
+    "Campos avançados - justificativa, tópicos, metodologia, resultados e fontes":"Advanced fields - justification, topics, methodology, results and sources",
+    "Justificativa / relevância":"Justification / relevance","Tópicos dos capítulos de revisão (um por linha)":"Review chapter topics (one per line)",
+    "Abordagem":"Approach","Tipo / desenho do estudo":"Study type / design","População e amostra":"Population and sample","Instrumentos de recolha":"Data collection instruments",
+    "Local do estudo":"Study setting","Período":"Period","Resultados (o que já encontrou — opcional)":"Results (what you already found - optional)",
+    "Conclusões / recomendações (opcional)":"Conclusions / recommendations (optional)","Fontes / referências que já tem (uma referência completa por linha)":"Sources / references you already have (one full reference per line)",
+    "Numerar capítulos e subsecções (1., 2.1, 2.2...)":"Number chapters and subsections (1., 2.1, 2.2...)",
+    "Preencher exemplo":"Fill example","Gerar trabalho completo":"Generate complete work","Baixar Word (.docx)":"Download Word (.docx)","Imprimir / PDF":"Print / PDF",
+    "Pagar para desbloquear o trabalho completo":"Pay to unlock the complete work",
+    "A pré-visualização é gratuita. Para descarregar o Word completo, registe o pedido, pague e introduza o código de acesso enviado após a confirmação do pagamento.":"The preview is free. To download the complete Word file, register the order, pay and enter the access code sent after payment confirmation.",
+    "Valor estimado:":"Estimated amount:","Método de pagamento":"Payment method",
+    "Registar pedido e falar no WhatsApp":"Register order and chat on WhatsApp",
+    "Código de acesso (recebido após o pagamento)":"Access code (received after payment)","Desbloquear descarga":"Unlock download",
+    "O gerador monta a estrutura, o rascunho inicial a partir das suas descrições e a formatação APA/ABNT. Desenvolva cada secção com as suas fontes e dados reais antes de entregar — o trabalho final deve ser da sua autoria.":"The generator builds the structure, the initial draft from your descriptions and the APA/ABNT formatting. Develop each section with your real sources and data before submitting - the final work must be your own.",
+    "Em 3 passos, sem registos complicados.":"In 3 steps, no complicated registration.",
+    "Preencha os dados":"Fill in the details",
+    "Tema, problema, objetivos, metodologia, tópicos e fontes. Só o essencial fica visível; o resto está em campos avançados.":"Theme, problem, objectives, methodology, topics and sources. Only the essentials are visible; the rest is in advanced fields.",
+    "Gere e descarregue":"Generate and download",
+    "O sistema monta o trabalho completo em APA ou ABNT, com paginação no rodapé, e descarrega o Word (.docx) pronto a editar.":"The system builds the complete work in APA or ABNT, with footer pagination, and downloads the ready-to-edit Word (.docx).",
+    "Desenvolva e reveja":"Develop and review",
+    "Desenvolva cada secção com as suas leituras e resultados reais, verifique as citações e só depois considere o trabalho final.":"Develop each section with your real readings and results, check the citations and only then consider the work final.",
+    "Perguntas frequentes":"Frequently asked questions","Dúvidas comuns sobre a ferramenta.":"Common questions about the tool.",
+    "Em que formato recebo o trabalho?":"In what format do I receive the work?",
+    "O gerador descarrega um Word (.docx) editável no Microsoft Word, Google Docs e LibreOffice, já com capa/folha de título, capítulos numerados, citações, referências e apêndices formatados.":"The generator downloads an editable Word (.docx) for Microsoft Word, Google Docs and LibreOffice, already with cover/title page, numbered chapters, citations, references and formatted appendices.",
+    "A geração é imediata?":"Is generation instant?",
+    "Sim. Assim que preencher os campos e clicar em “Gerar trabalho completo”, a pré-visualização aparece na página e o Word pode ser descarregado logo de seguida.":"Yes. As soon as you fill in the fields and click “Generate complete work”, the preview appears on the page and the Word file can be downloaded right away.",
+    "É grátis?":"Is it free?",
+    "Sim, gerar e descarregar o trabalho nesta página é gratuito. Para apoio por WhatsApp, use o botão verde.":"Yes, generating and downloading the work on this page is free. For WhatsApp support, use the green button.",
+    "Vocês escrevem a monografia por mim?":"Do you write the monograph for me?",
+    "Não. A ferramenta organiza e formata a partir dos dados que você escreve; o conteúdo, as leituras e os resultados devem ser seus. Isto protege-o em caso de verificação pela instituição.":"No. The tool organizes and formats based on the data you write; the content, readings and results must be yours. This protects you if the institution checks the work.",
+    "Compromisso académico:":"Academic integrity commitment:",
+    "esta é uma ferramenta de estruturação e formatação. Não produzimos trabalhos para serem apresentados como autoria de outra pessoa.":"this is a structuring and formatting tool. We do not produce works to be submitted as someone else's authorship.",
+    "Gerador de trabalhos APA/ABNT - Moçambique":"APA/ABNT work generator - Mozambique",
+    "Português · English · Français":"Portuguese · English · French"
+  },
+  fr: {
+    "AcadMZ - Gerador de Trabalhos APA/ABNT":"AcadMZ - Générateur de travaux APA/ABNT",
+    "Gerar trabalho":"Générer un travail","Como funciona":"Comment ça marche","Perguntas":"FAQ",
+    "Monografia e trabalhos académicos":"Monographies et travaux académiques","formatados APA & ABNT":"formatés en APA et ABNT",", prontos a entregar.":", prêts à remettre.",
+    "Escreva o tema, o problema e os objetivos - o sistema monta o trabalho completo formatado em APA ou ABNT.":"Saisissez le thème, le problème et les objectifs - le système monte le travail complet formaté en APA ou ABNT.",
+    "Gerar meu trabalho":"Générer mon travail","Geração imediata":"Génération immédiate","Word pronto a editar":"Word prêt à modifier","paginação no rodapé":"pagination en pied de page",
+    "Sistema gerador de trabalho completo":"Système générateur de travail complet",
+    "Escreva o":"Saisissez le","tema, problema, objetivos, metodologia e tópicos":"thème, problème, objectifs, méthodologie et sujets",
+    "- o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.":"- le système monte la page de titre/couverture, l'introduction, les chapitres, les résultats, la conclusion, les références et les annexes déjà formatés (APA par défaut). Ajoutez ensuite votre contenu, vérifiez les sources et remettez le travail.",
+    "Norma de citações e referências":"Norme de citations et références","Idioma do trabalho":"Langue du travail",
+    "Escreva o problema e os objetivos já neste idioma.":"Rédigez le problème et les objectifs déjà dans cette langue.",
+    "Tipo de trabalho":"Type de travail","Intervalo de páginas pretendido (máx. 150)":"Intervalle de pages souhaité (max. 150)","Complexidade":"Complexité",
+    "Instituição":"Institution","Faculdade / Escola":"Faculté / École","Curso":"Cours","Discente (autor)":"Étudiant (auteur)",
+    "Docente / Orientador":"Enseignant / Directeur","Coorientador (opcional)":"Co-directeur (optionnel)","Tema / Título *":"Thème / Titre *","Subtítulo (opcional)":"Sous-titre (optionnel)",
+    "Local (cidade)":"Lieu (ville)","Mês":"Mois","Ano":"Année",
+    "Problema de investigação / descrição do que quer abordar *":"Problème de recherche / description de ce que vous voulez aborder *",
+    "Objetivo geral *":"Objectif général *","Objetivos específicos (um por linha)":"Objectifs spécifiques (un par ligne)",
+    "Campos avançados - justificativa, tópicos, metodologia, resultados e fontes":"Champs avancés - justification, sujets, méthodologie, résultats et sources",
+    "Justificativa / relevância":"Justification / pertinence","Tópicos dos capítulos de revisão (um por linha)":"Sujets des chapitres de revue (un par ligne)",
+    "Abordagem":"Approche","Tipo / desenho do estudo":"Type / protocole de l'étude","População e amostra":"Population et échantillon","Instrumentos de recolha":"Instruments de collecte",
+    "Local do estudo":"Lieu de l'étude","Período":"Période","Resultados (o que já encontrou — opcional)":"Résultats (ce que vous avez déjà trouvé - optionnel)",
+    "Conclusões / recomendações (opcional)":"Conclusions / recommandations (optionnel)","Fontes / referências que já tem (uma referência completa por linha)":"Sources / références que vous avez déjà (une référence complète par ligne)",
+    "Numerar capítulos e subsecções (1., 2.1, 2.2...)":"Numéroter les chapitres et sous-sections (1., 2.1, 2.2...)",
+    "Preencher exemplo":"Remplir un exemple","Gerar trabalho completo":"Générer le travail complet","Baixar Word (.docx)":"Télécharger Word (.docx)","Imprimir / PDF":"Imprimer / PDF",
+    "Pagar para desbloquear o trabalho completo":"Payer pour débloquer le travail complet",
+    "A pré-visualização é gratuita. Para descarregar o Word completo, registe o pedido, pague e introduza o código de acesso enviado após a confirmação do pagamento.":"L'aperçu est gratuit. Pour télécharger le Word complet, enregistrez la commande, payez et saisissez le code d'accès envoyé après confirmation du paiement.",
+    "Valor estimado:":"Montant estimé :","Método de pagamento":"Mode de paiement",
+    "Registar pedido e falar no WhatsApp":"Enregistrer la commande et parler sur WhatsApp",
+    "Código de acesso (recebido após o pagamento)":"Code d'accès (reçu après le paiement)","Desbloquear descarga":"Débloquer le téléchargement",
+    "O gerador monta a estrutura, o rascunho inicial a partir das suas descrições e a formatação APA/ABNT. Desenvolva cada secção com as suas fontes e dados reais antes de entregar — o trabalho final deve ser da sua autoria.":"Le générateur monte la structure, le brouillon initial à partir de vos descriptions et la mise en forme APA/ABNT. Développez chaque section avec vos sources et données réelles avant remise - le travail final doit être le vôtre.",
+    "Em 3 passos, sem registos complicados.":"En 3 étapes, sans inscription compliquée.",
+    "Preencha os dados":"Remplissez les champs",
+    "Tema, problema, objetivos, metodologia, tópicos e fontes. Só o essencial fica visível; o resto está em campos avançados.":"Thème, problème, objectifs, méthodologie, sujets et sources. Seul l'essentiel est visible ; le reste est dans les champs avancés.",
+    "Gere e descarregue":"Générez et téléchargez",
+    "O sistema monta o trabalho completo em APA ou ABNT, com paginação no rodapé, e descarrega o Word (.docx) pronto a editar.":"Le système monte le travail complet en APA ou ABNT, avec pagination en pied de page, et télécharge le Word (.docx) prêt à modifier.",
+    "Desenvolva e reveja":"Développez et révisez",
+    "Desenvolva cada secção com as suas leituras e resultados reais, verifique as citações e só depois considere o trabalho final.":"Développez chaque section avec vos lectures et résultats réels, vérifiez les citations et seulement ensuite considérez le travail comme final.",
+    "Perguntas frequentes":"Questions fréquentes","Dúvidas comuns sobre a ferramenta.":"Questions courantes sur l'outil.",
+    "Em que formato recebo o trabalho?":"Dans quel format je reçois le travail ?",
+    "O gerador descarrega um Word (.docx) editável no Microsoft Word, Google Docs e LibreOffice, já com capa/folha de título, capítulos numerados, citações, referências e apêndices formatados.":"Le générateur télécharge un Word (.docx) modifiable dans Microsoft Word, Google Docs et LibreOffice, avec couverture/page de titre, chapitres numérotés, citations, références et annexes formatées.",
+    "A geração é imediata?":"La génération est-elle immédiate ?",
+    "Sim. Assim que preencher os campos e clicar em “Gerar trabalho completo”, a pré-visualização aparece na página e o Word pode ser descarregado logo de seguida.":"Oui. Dès que vous remplissez les champs et cliquez sur « Générer le travail complet », l'aperçu apparaît sur la page et le Word peut être téléchargé immédiatement.",
+    "É grátis?":"C'est gratuit ?",
+    "Sim, gerar e descarregar o trabalho nesta página é gratuito. Para apoio por WhatsApp, use o botão verde.":"Oui, générer et télécharger le travail sur cette page est gratuit. Pour une aide par WhatsApp, utilisez le bouton vert.",
+    "Vocês escrevem a monografia por mim?":"Vous écrivez la monographie pour moi ?",
+    "Não. A ferramenta organiza e formata a partir dos dados que você escreve; o conteúdo, as leituras e os resultados devem ser seus. Isto protege-o em caso de verificação pela instituição.":"Non. L'outil organise et met en forme à partir des données que vous écrivez ; le contenu, les lectures et les résultats doivent être les vôtres. Cela vous protège en cas de vérification par l'institution.",
+    "Compromisso académico:":"Engagement académique :",
+    "esta é uma ferramenta de estruturação e formatação. Não produzimos trabalhos para serem apresentados como autoria de outra pessoa.":"c'est un outil de structuration et de mise en forme. Nous ne produisons pas de travaux à présenter comme l'œuvre d'une autre personne.",
+    "Gerador de trabalhos APA/ABNT - Moçambique":"Générateur de travaux APA/ABNT - Mozambique",
+    "Português · English · Français":"Portugais · Anglais · Français"
+  }
+};
+const PLACEHOLDERS_UI = {
+  en: {
+    "Nome da universidade/instituto":"University / institute name","Nome da faculdade/escola":"Faculty / school name","Ex.: Licenciatura em Enfermagem":"E.g.: Bachelor's in Nursing",
+    "Nome completo do autor":"Author's full name","Ex.: Prof. Dr. Nome do Docente":"E.g.: Prof. Dr. Instructor Name","Nome do coorientador":"Co-supervisor name",
+    "Título do trabalho":"Work title","Subtítulo, se houver":"Subtitle, if any","Ex.: Lichinga":"E.g.: Lichinga","Ex.: Dezembro":"E.g.: December",
+    "Descreva o problema: o que acontece, onde, quem é afetado e qual é a pergunta de investigação...":"Describe the problem: what happens, where, who is affected and what the research question is...",
+    "Ex.: Analisar a qualidade dos serviços de saúde materno-infantil no distrito de Marrupa":"E.g.: Analyse the quality of maternal and child health services in Marrupa district",
+    "Caracterizar as participantes\nAvaliar a satisfação das utentes\nPropor recomendações de melhoria":"Characterize the participants\nAssess user satisfaction\nPropose improvement recommendations",
+    "Porque este tema é importante e para quem...":"Why this topic is important and for whom...",
+    "Conceito de qualidade em saúde\nAtenção pré-natal e indicadores\nDeterminantes de acesso aos serviços":"Concept of health quality\nAntenatal care and indicators\nDeterminants of access to services",
+    "Ex.: Descritivo e exploratório, transversal":"E.g.: Descriptive and exploratory, cross-sectional",
+    "Ex.: 120 gestantes e puérperas atendidas em 2026":"E.g.: 120 pregnant and postpartum women seen in 2026",
+    "Ex.: questionário estruturado e entrevistas":"E.g.: structured questionnaire and interviews",
+    "Ex.: Unidades sanitárias de Marrupa":"E.g.: Health facilities in Marrupa",
+    "Ex.: janeiro a setembro de 2026":"E.g.: January to September 2026",
+    "Descreva os seus resultados reais. Se deixar vazio, fica um marcador para preencher com os seus dados.":"Describe your real results. If left empty, a placeholder will be inserted for your data.",
+    "As suas conclusões e recomendações. Se deixar vazio, fica um marcador por objetivo.":"Your conclusions and recommendations. If left empty, a placeholder per objective will be inserted."
+  },
+  fr: {
+    "Nome da universidade/instituto":"Nom de l'université / de l'institut","Nome da faculdade/escola":"Nom de la faculté / de l'école","Ex.: Licenciatura em Enfermagem":"Ex. : Licence en soins infirmiers",
+    "Nome completo do autor":"Nom complet de l'auteur","Ex.: Prof. Dr. Nome do Docente":"Ex. : Pr Dr Nom de l'enseignant","Nome do coorientador":"Nom du co-directeur",
+    "Título do trabalho":"Titre du travail","Subtítulo, se houver":"Sous-titre, le cas échéant","Ex.: Lichinga":"Ex. : Lichinga","Ex.: Dezembro":"Ex. : Décembre",
+    "Descreva o problema: o que acontece, onde, quem é afetado e qual é a pergunta de investigação...":"Décrivez le problème : ce qui se passe, où, qui est concerné et quelle est la question de recherche...",
+    "Ex.: Analisar a qualidade dos serviços de saúde materno-infantil no distrito de Marrupa":"Ex. : Analyser la qualité des services de santé maternelle et infantile dans le district de Marrupa",
+    "Caracterizar as participantes\nAvaliar a satisfação das utentes\nPropor recomendações de melhoria":"Caractériser les participantes\nÉvaluer la satisfaction des usagères\nProposer des recommandations d'amélioration",
+    "Porque este tema é importante e para quem...":"Pourquoi ce thème est important et pour qui...",
+    "Conceito de qualidade em saúde\nAtenção pré-natal e indicadores\nDeterminantes de acesso aos serviços":"Concept de qualité en santé\nSoins prénatals et indicateurs\nDéterminants de l'accès aux services",
+    "Ex.: Descritivo e exploratório, transversal":"Ex. : Descriptif et exploratoire, transversal",
+    "Ex.: 120 gestantes e puérperas atendidas em 2026":"Ex. : 120 femmes enceintes et accouchées prises en charge en 2026",
+    "Ex.: questionário estruturado e entrevistas":"Ex. : questionnaire structuré et entretiens",
+    "Ex.: Unidades sanitárias de Marrupa":"Ex. : Unités sanitaires de Marrupa",
+    "Ex.: janeiro a setembro de 2026":"Ex. : janvier à septembre 2026",
+    "Descreva os seus resultados reais. Se deixar vazio, fica um marcador para preencher com os seus dados.":"Décrivez vos résultats réels. Si vous laissez vide, un marqueur pour vos données sera inséré.",
+    "As suas conclusões e recomendações. Se deixar vazio, fica um marcador por objetivo.":"Vos conclusions et recommandations. Si vous laissez vide, un marqueur par objectif sera inséré."
+  }
+};
+const originaisTexto = new WeakMap();
+const originaisPh = new WeakMap();
+function aplicarIdioma(lang){
+  idiomaSiteAtual = ["pt","en","fr"].includes(lang) ? lang : "pt";
+  try { localStorage.setItem("acadmz_idioma_site", idiomaSiteAtual); } catch(e) {}
+  document.documentElement.lang = idiomaSiteAtual;
+  const sel = document.getElementById("idiomaSite");
+  if (sel) sel.value = idiomaSiteAtual;
+  const tw = document.getElementById("twIdioma");
+  if (tw) tw.value = idiomaSiteAtual;
+  document.title = idiomaSiteAtual === "pt" ? TITULO_ORIGINAL : (TEXTOS_UI[idiomaSiteAtual]?.[TITULO_ORIGINAL] || TITULO_ORIGINAL);
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(n){
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      if (n.parentElement && n.parentElement.closest("select, script, style, iframe")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nos = [];
+  while (walker.nextNode()) nos.push(walker.currentNode);
+  nos.forEach(n=>{
+    if (!originaisTexto.has(n)) originaisTexto.set(n, n.nodeValue);
+    const orig = originaisTexto.get(n);
+    const m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    const trad = idiomaSiteAtual === "pt" ? m[2] : (TEXTOS_UI[idiomaSiteAtual]?.[m[2]] || m[2]);
+    n.nodeValue = m[1] + trad + m[3];
+  });
+  document.querySelectorAll("[placeholder]").forEach(el=>{
+    if (!originaisPh.has(el)) originaisPh.set(el, el.getAttribute("placeholder"));
+    const orig = originaisPh.get(el);
+    el.setAttribute("placeholder", idiomaSiteAtual === "pt" ? orig : (PLACEHOLDERS_UI[idiomaSiteAtual]?.[orig] || orig));
+  });
+}
+document.getElementById("idiomaSite")?.addEventListener("change", e=>{
+  aplicarIdioma(e.target.value);
+  if (ultimoTrabalhoHtml) gerarTrabalho();
+});
+(function(){ 
+  let inicial = "pt";
+  try { inicial = localStorage.getItem("acadmz_idioma_site") || (navigator.language.startsWith("fr") ? "fr" : navigator.language.startsWith("en") ? "en" : "pt"); } catch(e) {}
+  aplicarIdioma(inicial);
+})();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", ()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
