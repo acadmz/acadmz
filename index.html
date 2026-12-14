@@ -257,7 +257,7 @@
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
         <button class="btn btn-gold" id="twExemplo" type="button" style="background:var(--navy);color:#fff">Preencher exemplo</button>
         <button class="btn btn-gold" id="twGerar" type="button">Gerar trabalho completo</button>
-        <button class="btn" id="twBaixar" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff" disabled>Baixar Word (.doc)</button>
+        <button class="btn" id="twBaixar" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff" disabled>Baixar Word (.docx)</button>
         <button class="btn" id="twImprimir" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff" disabled>Imprimir / PDF</button>
       </div>
       <p class="vazio" id="twStatus"></p>
@@ -1121,14 +1121,116 @@ function gerarTrabalho(){
 }
 
 document.getElementById("twGerar").addEventListener("click", gerarTrabalho);
-document.getElementById("twBaixar").addEventListener("click", ()=>{
+function runsDoNo(no, lib, base={}){
+  const runs = [];
+  no.childNodes.forEach(noFilho=>{
+    if (noFilho.nodeType === 3) {
+      const texto = noFilho.textContent.replace(/\s+/g, " ");
+      if (texto.trim()) runs.push(new lib.TextRun({text: texto, font: "Times New Roman", size: base.tamanho || 24, bold: !!base.bold, italics: !!base.italics}));
+    } else if (noFilho.nodeType === 1) {
+      const tag = noFilho.tagName;
+      if (tag === "BR") {
+        runs.push(new lib.TextRun({break: 1}));
+        return;
+      }
+      runs.push(...runsDoNo(noFilho, lib, {
+        tamanho: base.tamanho,
+        bold: base.bold || tag === "B" || tag === "STRONG",
+        italics: base.italics || tag === "I" || tag === "EM"
+      }));
+    }
+  });
+  return runs;
+}
+
+async function construirDocx(){
+  const lib = await import("https://cdn.jsdelivr.net/npm/docx@9.5.1/+esm");
+  const ehAPA = twVal("twNorma") !== "abnt";
+  const parsed = new DOMParser().parseFromString(ultimoTrabalhoHtml, "text/html");
+  const wrappers = [
+    {seletor: ".pagina-capa", fmt: null},
+    {seletor: ".pagina-romana", fmt: lib.NumberFormat.LOWER_ROMAN},
+    {seletor: ".pagina-texto", fmt: lib.NumberFormat.DECIMAL},
+    {seletor: ".pagina-postexto", fmt: lib.NumberFormat.LOWER_ROMAN}
+  ];
+  const margem = ehAPA
+    ? {top: 1440, right: 1440, bottom: 1440, left: 1440, header: 720, footer: 720}
+    : {top: 1701, right: 1134, bottom: 1134, left: 1701, header: 720, footer: 720};
+
+  function converter(el, seccao){
+    const texto = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!texto) return null;
+    const tag = el.tagName;
+    const classes = el.classList ? [...el.classList] : [];
+    const estilo = el.getAttribute && el.getAttribute("style") || "";
+    if (tag === "H1") {
+      const quebraAntes = (seccao && seccao.includes("postexto") && texto.startsWith("Apêndice")) ||
+        (seccao && seccao.includes("romana") && texto.toUpperCase() === "SUMÁRIO");
+      return new lib.Paragraph({heading: lib.HeadingLevel.HEADING_1, pageBreakBefore: quebraAntes, alignment: lib.AlignmentType.CENTER, spacing: {before: 240, after: 120, line: ehAPA ? 480 : 360}, children: runsDoNo(el, lib, {bold: true})});
+    }
+    if (tag === "H2") return new lib.Paragraph({heading: lib.HeadingLevel.HEADING_2, alignment: lib.AlignmentType.LEFT, spacing: {before: 240, after: 120, line: ehAPA ? 480 : 360}, children: runsDoNo(el, lib, {bold: true})});
+    if (tag === "H3") return new lib.Paragraph({heading: lib.HeadingLevel.HEADING_3, alignment: lib.AlignmentType.LEFT, spacing: {before: 240, after: 120, line: ehAPA ? 480 : 360}, children: runsDoNo(el, lib, {bold: true, italics: true})});
+    const centrado = classes.includes("centro") || classes.includes("local-ano") || /text-align:\s*center/.test(estilo);
+    const ehRef = classes.includes("ref");
+    const semRecuo = centrado || ehRef || classes.includes("sem-recuo") || classes.includes("resumo-sem-recuo");
+    const tituloPag = classes.includes("titulo-pag");
+    const negrito = tituloPag || /font-weight:\s*bold/.test(estilo);
+    return new lib.Paragraph({
+      alignment: centrado ? lib.AlignmentType.CENTER : lib.AlignmentType.JUSTIFY,
+      spacing: {before: tituloPag ? 1800 : 0, after: 0, line: ehAPA ? 480 : 360},
+      indent: ehRef ? {left: 720, hanging: 720} : (semRecuo ? {firstLine: 0} : {firstLine: 720}),
+      children: runsDoNo(el, lib, {bold: negrito, tamanho: tituloPag ? 28 : 24})
+    });
+  }
+
+  const secoes = [];
+  wrappers.forEach(cfg=>{
+    const wrapper = parsed.body.querySelector(cfg.seletor);
+    if (!wrapper) return;
+    const filhos = [];
+    [...wrapper.children].forEach(el=>{
+      if (el.classList && el.classList.contains("quebra")) return;
+      const convertido = converter(el, cfg.seletor);
+      if (convertido) filhos.push(convertido);
+    });
+    const properties = {page: {size: {width: 11906, height: 16838}, margin: margem}};
+    let rodape;
+    if (cfg.fmt) {
+      properties.page.pageNumbers = {start: 1, formatType: cfg.fmt};
+      rodape = new lib.Footer({children: [new lib.Paragraph({alignment: lib.AlignmentType.CENTER, children: [new lib.TextRun({children: [lib.PageNumber.CURRENT]})]})]});
+    } else {
+      rodape = new lib.Footer({children: []});
+    }
+    secoes.push({properties, footers: {default: rodape}, children: filhos});
+  });
+
+  const doc = new lib.Document({
+    styles: {default: {document: {run: {font: "Times New Roman", size: 24}, paragraph: {spacing: {line: ehAPA ? 480 : 360, after: 0}, alignment: lib.AlignmentType.JUSTIFY}}}},
+    sections: secoes
+  });
+  return lib.Packer.toBlob(doc);
+}
+
+document.getElementById("twBaixar").addEventListener("click", async ()=>{
   if (!ultimoTrabalhoHtml) return;
-  const blob = new Blob([ultimoTrabalhoHtml], {type: "application/msword"});
+  const nomeBase = (twVal("twTitulo") || "trabalho-academico").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "trabalho-academico";
+  const statusEl = document.getElementById("twStatus");
+  let blob, nomeFicheiro;
+  try {
+    statusEl.textContent = "A gerar o ficheiro Word (.docx) com paginação no rodapé...";
+    blob = await construirDocx();
+    nomeFicheiro = nomeBase + ".docx";
+  } catch(e) {
+    blob = new Blob([ultimoTrabalhoHtml], {type: "application/msword"});
+    nomeFicheiro = nomeBase + ".doc";
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const nome = (twVal("twTitulo") || "trabalho-academico").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "trabalho-academico";
-  a.href = url; a.download = nome + ".doc"; document.body.appendChild(a); a.click(); a.remove();
+  a.href = url; a.download = nomeFicheiro; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  statusEl.textContent = nomeFicheiro.endsWith(".docx")
+    ? "Trabalho descarregado em DOCX real do Word (secções com rodapé: capa sem número, romana nos pré/pós-textuais e árabe a partir da Introdução)."
+    : "Não foi possível gerar o DOCX; descarregado Word (.doc) como reserva.";
 });
 document.getElementById("twImprimir").addEventListener("click", ()=>{
   const w = document.getElementById("twPreview").contentWindow;
