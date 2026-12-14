@@ -1,18 +1,10 @@
-const CACHE = "acadmz-v1";
+const CACHE = "acadmz-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./videos/poster-promo.jpg",
-  "./videos/poster-sumario.jpg",
-  "./videos/poster-erros.jpg",
-  "./videos/poster-apa.jpg",
-  "./amostras/amostra-apa.jpg",
-  "./amostras/amostra-abnt.jpg",
-  "./amostras/amostra-tcc.jpg",
-  "./amostras/amostra-estagio.jpg"
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
