@@ -193,12 +193,26 @@
     <p class="sub">Escreva o tema, problema, objetivos, metodologia e tópicos - o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.</p>
     <div class="caixa">
       <div class="form-grelha">
-        <div><label class="campo" for="twNorma">Norma</label>
+        <div><label class="campo" for="twNorma">Norma de citações e referências</label>
           <select class="campo" id="twNorma"><option value="apa">APA (7.ª edição)</option><option value="abnt">ABNT</option></select></div>
         <div><label class="campo" for="twTipo">Tipo de trabalho</label>
           <select class="campo" id="twTipo">
             <option>Monografia</option><option>Trabalho de Conclusão de Curso (TCC)</option>
             <option>Relatório de Estágio</option><option>Trabalho de Disciplina</option><option>Artigo Académico</option>
+          </select></div>
+        <div><label class="campo" for="twIntervalo">Intervalo de páginas pretendido (máx. 150)</label>
+          <select class="campo" id="twIntervalo">
+            <option value="">Ainda não sei</option>
+            <option>1–20 páginas</option>
+            <option>21–50 páginas</option>
+            <option>51–80 páginas</option>
+            <option selected>81–100 páginas</option>
+            <option>101–150 páginas</option>
+          </select></div>
+        <div><label class="campo" for="twComplexo">Complexidade</label>
+          <select class="campo" id="twComplexo">
+            <option value="normal">Normal</option>
+            <option value="complexo" selected>Trabalho complexo (expandido)</option>
           </select></div>
         <div><label class="campo" for="twInstituicao">Instituição</label><input class="campo" id="twInstituicao" type="text" placeholder="Nome da universidade/instituto"></div>
         <div><label class="campo" for="twFaculdade">Faculdade / Escola</label><input class="campo" id="twFaculdade" type="text" placeholder="Nome da faculdade/escola"></div>
@@ -399,7 +413,7 @@
           <option>21–50 páginas</option>
           <option>51–80 páginas</option>
           <option>81–100 páginas</option>
-          <option>Mais de 100 páginas</option>
+          <option>101–150 páginas</option>
           <option>Não sei ainda</option>
         </select>
         <p class="vazio" style="padding:4px 0 0">Não precisa do número exato - escolha só o intervalo aproximado. É obrigatório para formatação/revisão.</p>
@@ -608,7 +622,7 @@ function calcularOrcamento(){
   const ids = Object.keys(carrinho);
   if (!ids.length) { info.textContent = ""; return; }
   const intervalo = document.getElementById("nPaginasIntervalo")?.value || "";
-  const pagRef = {"1–20 páginas":20,"21–50 páginas":50,"51–80 páginas":80,"81–100 páginas":100,"Mais de 100 páginas":120}[intervalo];
+  const pagRef = {"1–20 páginas":20,"21–50 páginas":50,"51–80 páginas":80,"81–100 páginas":100,"101–150 páginas":125}[intervalo];
   const prazoSel = document.getElementById("prazoEntrega");
   const mult = prazoSel ? parseFloat(prazoSel.selectedOptions[0].dataset.mult || "1") : 1;
   const prazoTxt = prazoSel ? prazoSel.selectedOptions[0].text : "";
@@ -914,10 +928,14 @@ function gerarTrabalho(){
   const conclusaoTxt = twVal("twConclusao");
   const fontes = twLines("twFontes");
   const numerar = document.getElementById("twNumerar")?.checked;
+  const intervaloPag = twVal("twIntervalo");
+  const complexo = twVal("twComplexo") === "complexo";
   const ehAPA = norma === "apa";
   const tituloCompleto = titulo + (subtitulo ? ": " + subtitulo : "");
   const numH1 = (n, t) => escHtmlTW(numerar ? (n + ". " + t) : t);
   const numH2 = (n, m, t) => escHtmlTW(numerar ? (n + "." + m + ". " + t) : t);
+  const numH3 = (n, m, k, t) => escHtmlTW(numerar ? (n + "." + m + "." + k + ". " + t) : t);
+  const citExemplo = ehAPA ? "(Autor, ano)" : "(AUTOR, ano)";
 
   const referencias = fontes.length ? fontes : (ehAPA
     ? ["Gil, A. C. (2008). Métodos e técnicas de pesquisa social (6a ed.). Atlas.",
@@ -931,12 +949,45 @@ function gerarTrabalho(){
     ? objetivos.map(o=>"<p>" + escHtmlTW(o) + "</p>").join("")
     : "<p>[Objetivo específico 1]</p><p>[Objetivo específico 2]</p><p>[Objetivo específico 3]</p>";
 
-  const topicosHtml = topicos.map((t, i)=>{
+  let topicosHtml = topicos.map((t, i)=>{
     const m = i + 1;
     return "<h2>" + numH2(2, m, t) + "</h2>" +
       "<p>Este tópico aborda " + escHtmlTW(t) + " no âmbito de " + escHtmlTW(tituloCompleto) +
       ". [Desenvolva esta secção com as suas leituras e citações: presente os autores, compare as perspetivas e termine com a síntese que liga o tópico ao seu problema.]</p>";
   }).join("");
+
+  if (complexo) {
+    const aspectos = ["contexto e conceitos", "evidência e desafios", "implicações para o estudo", "determinantes sociais", "organização dos serviços", "recomendações práticas"];
+    topicosHtml = topicos.map((t, i)=>{
+      const m = i + 1;
+      let parte = "<h2>" + numH2(2, m, t) + "</h2>" +
+        "<p>Este tópico aborda " + escHtmlTW(t) + " no âmbito de " + escHtmlTW(tituloCompleto) +
+        ". [Desenvolva esta secção com citações no formato " + escHtmlTW(citExemplo) + ", confrontando autores e relacionando-os com o problema: " + escHtmlTW(problema) + ".]</p>";
+      aspectos.forEach((asp, k)=>{
+        parte += "<h3>" + numH3(2, m, k + 1, t + " - " + asp) + "</h3>" +
+          "<p>Em relação a " + escHtmlTW(asp) + " de " + escHtmlTW(t) + ", [apresente a evidência da literatura, os exemplos do seu contexto e as citações correspondentes] " +
+          "antes de concluir este ponto ligando-o ao objetivo de " + escHtmlTW(objetivo) + ".</p>";
+      });
+      return parte;
+    }).join("");
+
+    const alvoMap = {"1–20 páginas":10,"21–50 páginas":35,"51–80 páginas":65,"81–100 páginas":90,"101–150 páginas":125};
+    const alvoPag = alvoMap[intervaloPag];
+    if (alvoPag) {
+      const palavrasAlvo = alvoPag * (ehAPA ? 230 : 380);
+      const blocos = Math.max(0, Math.min(260, Math.ceil((palavrasAlvo - 4000) / 90)));
+      let extra = "";
+      for (let b = 0; b < blocos; b++) {
+        const tema = topicos[b % topicos.length];
+        const asp = aspectos[b % aspectos.length];
+        extra += "<h2>" + numH2(2, topicos.length + b + 1, "Análise complementar: " + asp + " em " + tema) + "</h2>" +
+          "<p>[Desenvolva aqui a análise complementar sobre " + escHtmlTW(asp) + " de " + escHtmlTW(tema) +
+          ", com citações " + escHtmlTW(citExemplo) + ", exemplos do contexto de " + escHtmlTW(localEstudo || local) +
+          " e ligação ao problema: " + escHtmlTW(problema) + ". Relacione esta análise com os objetivos específicos, indique que evidência local a confirmaria ou limitaria e registe as limitações desta leitura.]</p>";
+      }
+      topicosHtml += extra;
+    }
+  }
 
   const resultadosHtml = resultadosTxt
     ? resultadosTxt.split(/\n+/).map(p=>"<p>" + escHtmlTW(p) + "</p>").join("")
@@ -953,11 +1004,21 @@ function gerarTrabalho(){
   if (populacao) metodoPartes.push("A população e amostra foram constituídas por " + escHtmlTW(populacao) + ".");
   if (instrumentos) metodoPartes.push("Os dados foram recolhidos com recurso a " + escHtmlTW(instrumentos) + " (Apêndice A).");
   metodoPartes.push("[Descreva o tratamento e a análise dos dados, os procedimentos de campo e as questões éticas (consentimento informado e anonimato).]");
+  if (complexo) {
+    metodoPartes.push("O cenário do estudo deve ser caracterizado quanto às unidades envolvidas, ao fluxo de utentes e aos recursos disponíveis, de modo a permitir ao leitor compreender o contexto em que os dados foram produzidos.");
+    metodoPartes.push("Foram aplicados procedimentos de garantia de qualidade, incluindo revisão dos instrumentos, verificação de omissões e registo da taxa de resposta, antes da análise.");
+    metodoPartes.push("As limitações metodológicas, incluindo o tipo de amostragem e o possível viés de resposta, são reconhecidas e tidas em conta na interpretação dos resultados.");
+  }
+
+  const discussaoExtraHtml = complexo
+    ? "<h2>" + numH2(4, 1, "Interpretação dos resultados") + "</h2><p>[Interprete cada resultado principal ligando-o aos objetivos e ao problema: " + escHtmlTW(problema) + ".]</p>" +
+      "<h2>" + numH2(4, 2, "Confronto com a literatura") + "</h2><p>[Compare os seus achados com os autores da revisão, indicando convergências e divergências com citações " + escHtmlTW(citExemplo) + ".]</p>" +
+      "<h2>" + numH2(4, 3, "Limitações e implicações") + "</h2><p>[Registe as limitações do estudo e as implicações práticas e teóricas dos resultados.]</p>"
+    : "";
 
   let folhaTitulo;
   if (ehAPA) {
     folhaTitulo =
-      '<div class="num-pag">1</div>' +
       '<div class="titulo-pag">' + escHtmlTW(tituloCompleto) + '</div>' +
       '<div class="centro">' + escHtmlTW(autor) + '</div>' +
       '<div class="centro">' + escHtmlTW(inst) + '</div>' +
@@ -982,7 +1043,7 @@ function gerarTrabalho(){
     numH1(3, "Método"), numH1(4, "Resultados e Discussão"), numH1(5, "Conclusão"), "Referências", "Apêndices"
   ];
   const sumarioHtml = ehAPA ? "" :
-    '<h1>SUMÁRIO</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("") + '<div class="quebra"></div>';
+    '<div class="num-pagina">ii</div><h1>SUMÁRIO</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("") + '<div class="quebra"></div>';
 
   const html =
   "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'>" +
@@ -993,9 +1054,11 @@ function gerarTrabalho(){
   "p.sem-recuo { text-indent: 0; }" +
   "h1 { font-size: 12pt; font-weight: bold; text-align: center; text-transform: uppercase; margin: 18pt 0 8pt 0; }" +
   "h2 { font-size: 12pt; font-weight: bold; text-align: left; margin: 14pt 0 6pt 0; }" +
+  "h3 { font-size: 12pt; font-weight: bold; font-style: italic; text-align: left; margin: 12pt 0 6pt 0; }" +
   ".centro { text-align: center; text-indent: 0; }" +
   ".maiusc { text-transform: uppercase; }" +
   ".num-pag { text-align: right; margin-bottom: 70pt; }" +
+  ".num-pagina { text-align: right; margin-bottom: 18pt; }" +
   ".titulo-pag { text-align: center; font-weight: bold; font-size: 14pt; margin-top: 110pt; margin-bottom: 24pt; }" +
   ".local-ano { text-align: center; text-indent: 0; margin-top: 180pt; }" +
   ".ref { text-align: left; text-indent: -1.27cm; padding-left: 1.27cm; margin-bottom: 8pt; }" +
@@ -1004,11 +1067,13 @@ function gerarTrabalho(){
   "</style></head><body>" +
   folhaTitulo +
   '<div class="quebra"></div>' +
+  '<div class="num-pagina">i</div>' +
   "<h1>Resumo</h1>" +
   '<p class="resumo-sem-recuo">O presente ' + escHtmlTW(tipo.toLowerCase()) + " tem como tema: " + escHtmlTW(tituloCompleto) + ". " +
     escHtmlTW(problema) + " O objetivo foi " + escHtmlTW(objetivo) + ". [Complete com o método, os principais resultados e a conclusão.]</p>" +
   '<p class="sem-recuo" style="margin-left:1.27cm;text-indent:-1.27cm"><i>Palavras-chave:</i> [palavra-chave 1]. [palavra-chave 2]. [palavra-chave 3].</p>' +
   '<div class="quebra"></div>' + sumarioHtml +
+  '<div class="num-pagina">1</div>' +
   '<p class="centro" style="font-weight:bold">' + escHtmlTW(tituloCompleto) + "</p>" +
   "<h1>" + numH1(1, "Introdução") + "</h1>" +
   "<p>" + escHtmlTW(problema) + "</p>" +
@@ -1019,25 +1084,32 @@ function gerarTrabalho(){
   "<h1>" + numH1(3, "Método") + "</h1>" +
   metodoPartes.map(p=>"<p>" + p + "</p>").join("") +
   "<h1>" + numH1(4, "Resultados e Discussão") + "</h1>" + resultadosHtml +
-  "<p>[Discuta os resultados confrontando-os com os autores da revisão de literatura.]</p>" +
+  "<p>[Discuta os resultados confrontando-os com os autores da revisão de literatura.]</p>" + discussaoExtraHtml +
   "<h1>" + numH1(5, "Conclusão") + "</h1>" + conclusaoHtml +
   '<div class="quebra"></div>' +
+  '<div class="num-pagina">i</div>' +
   "<h1>Referências</h1>" +
   referencias.map(r=>'<p class="ref">' + escHtmlTW(r) + "</p>").join("") +
   '<div class="quebra"></div>' +
+  '<div class="num-pagina">ii</div>' +
   "<h1>Apêndice A</h1>" +
   "<p>Instrumento de recolha de dados" + (instrumentos ? " (" + escHtmlTW(instrumentos) + ")" : "") + ".</p>" +
   "<p>[Inclua aqui o questionário/guião completo utilizado.]</p>" +
+  '<div class="num-pagina">iii</div>' +
   "<h1>Apêndice B</h1>" +
   "<p>Modelo de termo de consentimento informado: declaração de participação voluntária, anonimato e confidencialidade, com assinatura da participante e do pesquisador.</p>" +
   "</body></html>";
 
+  const textoLimpo = html.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
+  const pagEst = Math.max(1, Math.round(textoLimpo.split(/\s+/).filter(Boolean).length / (ehAPA ? 230 : 380)));
   ultimoTrabalhoHtml = html;
   document.getElementById("twPreview").srcdoc = html;
   document.getElementById("twBaixar").disabled = false;
   document.getElementById("twImprimir").disabled = false;
   document.getElementById("twStatus").textContent =
-    "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ") - reveja a pré-visualização, descarregue o Word e desenvolva cada secção com o seu conteúdo.";
+    "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ") - estimativa: ~" + pagEst + " páginas" +
+    (intervaloPag ? " (intervalo pretendido: " + intervaloPag + ")" : "") +
+    " (máximo: 150) - reveja a pré-visualização, descarregue o Word e desenvolva cada secção com o seu conteúdo.";
 }
 
 document.getElementById("twGerar").addEventListener("click", gerarTrabalho);
