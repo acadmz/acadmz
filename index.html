@@ -1043,12 +1043,19 @@ function gerarTrabalho(){
     numH1(3, "Método"), numH1(4, "Resultados e Discussão"), numH1(5, "Conclusão"), "Referências", "Apêndices"
   ];
   const sumarioHtml = ehAPA ? "" :
-    '<div class="num-pagina">ii</div><h1>SUMÁRIO</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("") + '<div class="quebra"></div>';
+    '<h1>SUMÁRIO</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("");
 
   const html =
   "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'>" +
   "<style>" +
-  "@page { size: A4; margin: " + (ehAPA ? "2.54cm" : "3cm 2cm 2cm 3cm") + "; }" +
+  "@page { size: A4; margin: " + (ehAPA ? "2.54cm" : "3cm 2cm 2cm 3cm") + "; @bottom-center { content: none; } }" +
+  "@page capa { @bottom-center { content: none; } }" +
+  "@page romana { @bottom-center { content: counter(page, lower-roman); } }" +
+  "@page arabica { @bottom-center { content: counter(page, decimal); } }" +
+  ".pagina-capa { page: capa; }" +
+  ".pagina-romana { page: romana; counter-reset: page 1; }" +
+  ".pagina-texto { page: arabica; counter-reset: page 1; }" +
+  ".pagina-postexto { page: romana; counter-reset: page 1; }" +
   "body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: " + (ehAPA ? "2" : "1.5") + "; color:#000; }" +
   "p { text-align: justify; text-indent: 1.27cm; margin: 0; }" +
   "p.sem-recuo { text-indent: 0; }" +
@@ -1058,22 +1065,22 @@ function gerarTrabalho(){
   ".centro { text-align: center; text-indent: 0; }" +
   ".maiusc { text-transform: uppercase; }" +
   ".num-pag { text-align: right; margin-bottom: 70pt; }" +
-  ".num-pagina { text-align: right; margin-bottom: 18pt; }" +
+  ".num-pagina { text-align: center; margin-top: 18pt; }" +
   ".titulo-pag { text-align: center; font-weight: bold; font-size: 14pt; margin-top: 110pt; margin-bottom: 24pt; }" +
   ".local-ano { text-align: center; text-indent: 0; margin-top: 180pt; }" +
   ".ref { text-align: left; text-indent: -1.27cm; padding-left: 1.27cm; margin-bottom: 8pt; }" +
   ".quebra { page-break-after: always; }" +
   ".resumo-sem-recuo { text-indent: 0; }" +
   "</style></head><body>" +
-  folhaTitulo +
-  '<div class="quebra"></div>' +
-  '<div class="num-pagina">i</div>' +
+  '<div class="pagina-capa">' + folhaTitulo + '</div>' +
+  '<div class="pagina-romana">' +
   "<h1>Resumo</h1>" +
   '<p class="resumo-sem-recuo">O presente ' + escHtmlTW(tipo.toLowerCase()) + " tem como tema: " + escHtmlTW(tituloCompleto) + ". " +
     escHtmlTW(problema) + " O objetivo foi " + escHtmlTW(objetivo) + ". [Complete com o método, os principais resultados e a conclusão.]</p>" +
   '<p class="sem-recuo" style="margin-left:1.27cm;text-indent:-1.27cm"><i>Palavras-chave:</i> [palavra-chave 1]. [palavra-chave 2]. [palavra-chave 3].</p>' +
-  '<div class="quebra"></div>' + sumarioHtml +
-  '<div class="num-pagina">1</div>' +
+  (sumarioHtml ? '<div class="quebra"></div>' + sumarioHtml : '') +
+  '</div>' +
+  '<div class="pagina-texto">' +
   '<p class="centro" style="font-weight:bold">' + escHtmlTW(tituloCompleto) + "</p>" +
   "<h1>" + numH1(1, "Introdução") + "</h1>" +
   "<p>" + escHtmlTW(problema) + "</p>" +
@@ -1086,18 +1093,18 @@ function gerarTrabalho(){
   "<h1>" + numH1(4, "Resultados e Discussão") + "</h1>" + resultadosHtml +
   "<p>[Discuta os resultados confrontando-os com os autores da revisão de literatura.]</p>" + discussaoExtraHtml +
   "<h1>" + numH1(5, "Conclusão") + "</h1>" + conclusaoHtml +
-  '<div class="quebra"></div>' +
-  '<div class="num-pagina">i</div>' +
+  '</div>' +
+  '<div class="pagina-postexto">' +
   "<h1>Referências</h1>" +
   referencias.map(r=>'<p class="ref">' + escHtmlTW(r) + "</p>").join("") +
   '<div class="quebra"></div>' +
-  '<div class="num-pagina">ii</div>' +
   "<h1>Apêndice A</h1>" +
   "<p>Instrumento de recolha de dados" + (instrumentos ? " (" + escHtmlTW(instrumentos) + ")" : "") + ".</p>" +
   "<p>[Inclua aqui o questionário/guião completo utilizado.]</p>" +
-  '<div class="num-pagina">iii</div>' +
+  '<div class="quebra"></div>' +
   "<h1>Apêndice B</h1>" +
   "<p>Modelo de termo de consentimento informado: declaração de participação voluntária, anonimato e confidencialidade, com assinatura da participante e do pesquisador.</p>" +
+  '</div>' +
   "</body></html>";
 
   const textoLimpo = html.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
@@ -1109,7 +1116,7 @@ function gerarTrabalho(){
   document.getElementById("twStatus").textContent =
     "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ") - estimativa: ~" + pagEst + " páginas" +
     (intervaloPag ? " (intervalo pretendido: " + intervaloPag + ")" : "") +
-    " (máximo: 150) - reveja a pré-visualização, descarregue o Word e desenvolva cada secção com o seu conteúdo.";
+    " (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. Reveja a pré-visualização, descarregue o Word e desenvolva cada secção com o seu conteúdo.";
 }
 
 document.getElementById("twGerar").addEventListener("click", gerarTrabalho);
