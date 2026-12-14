@@ -289,7 +289,7 @@
     <p class="sub">Em 3 passos, sem registos complicados.</p>
     <div class="passos">
       <div class="passo"><div class="num">1</div><h3>Escolha e peça</h3><p>Adicione ao carrinho e envie o pedido pelo WhatsApp com o seu nome e o produto/serviço pretendido.</p></div>
-      <div class="passo"><div class="num">2</div><h3>Pague por M-Pesa, e-Mola ou PayPal</h3><p>Enviamos os dados de pagamento no WhatsApp. Modelos são pagos uma única vez; serviços de formatação têm sinal de 50%.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Pague por M-Pesa ou e-Mola</h3><p>Enviamos os dados de pagamento no WhatsApp. PayPal em breve. Modelos são pagos uma única vez; serviços de formatação têm sinal de 50%.</p></div>
       <div class="passo"><div class="num">3</div><h3>Receba e use</h3><p>Ficheiros editáveis em Word por WhatsApp/e-mail, prontos a personalizar com o seu conteúdo.</p></div>
     </div>
   </div>
@@ -419,7 +419,7 @@
         <p class="vazio" style="padding:4px 0 0">Não precisa do número exato - escolha só o intervalo aproximado. É obrigatório para formatação/revisão.</p>
         <label class="campo" for="pagamento">Pagamento pretendido</label>
         <select class="campo" id="pagamento">
-          <option>M-Pesa</option><option>e-Mola</option><option>Transferência bancária</option><option>PayPal</option>
+          <option>M-Pesa</option><option>e-Mola</option><option>Transferência bancária</option><option disabled>PayPal (em breve)</option>
         </select>
         <label class="campo" for="prazoEntrega">Prazo pretendido</label>
         <select class="campo" id="prazoEntrega">
@@ -494,7 +494,7 @@
     <details><summary>Os modelos funcionam em que programas?</summary><p>Os ficheiros são Word (.docx) editáveis no Microsoft Word, Google Docs e LibreOffice. Incluem capa, folha de rosto, sumário automático, citações e referências já formatadas.</p></details>
     <details><summary>Quanto tempo demora a entrega?</summary><p>Modelos e guias: logo após a confirmação do pagamento. Serviços de formatação/revisão: normalmente em 24–72 horas, conforme a extensão e o prazo combinado.</p></details>
     <details><summary>Posso pedir alterações depois?</summary><p>Sim. Pequenos ajustes de formatação estão incluídos. Alterações de conteúdo extensas (novos capítulos, reescrita) são cotadas à parte, com orçamento prévio.</p></details>
-    <details><summary>Como pago?</summary><p>M-Pesa, e-Mola, transferência bancária ou PayPal (útil para clientes fora de Moçambique). Enviamos os dados no WhatsApp depois do pedido. Para serviços, pedimos 50% de sinal.</p></details>
+    <details><summary>Como pago?</summary><p>M-Pesa, e-Mola ou transferência bancária. PayPal em breve, para clientes fora de Moçambique. Enviamos os dados no WhatsApp depois do pedido. Para serviços, pedimos 50% de sinal.</p></details>
     <details><summary>Vocês escrevem a monografia por mim?</summary><p>Não. Trabalhamos com o seu conteúdo: formatação, revisão, gestão de referências, estruturação e orientação. O trabalho académico deve ser da sua autoria - isto protege-o em caso de verificação pela instituição.</p></details>
     <div class="aviso" style="margin-top:18px">
       <b>Compromisso académico:</b> vendemos modelos, ferramentas e serviços de formatação/revisão/orientação sobre o trabalho do próprio cliente. Não produzimos trabalhos para serem apresentados como autoria de outra pessoa.
@@ -522,7 +522,7 @@
     <div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap">
       <span class="preco" id="modalPreco" style="font-size:24px;font-weight:800;color:var(--navy)"></span>
       <span class="preco-antigo" id="modalAntigo"></span>
-      <span class="badge">-50%</span>
+      <span class="badge" id="modalBadge">-50%</span>
     </div>
     <button class="btn btn-gold" id="modalAdd" type="button" style="width:100%;margin-top:16px;text-align:center">Adicionar ao carrinho</button>
   </div>
@@ -600,7 +600,7 @@ function desenharProdutos(){
       '<ul>'+p.itens.map(i=>"<li>"+i+"</li>").join("")+'</ul>'+
       '<div class="rodape"><span class="preco">'+fmt(p.preco)+'</span>'+
       '<span class="preco-antigo">'+fmt(p.antigo)+'</span>'+
-      '<span class="badge">-50%</span>'+
+      '<span class="badge">-' + Math.round((1 - p.preco / p.antigo) * 100) + '%</span>'+
       '<button class="btn-detalhes" type="button" data-id="'+p.id+'">Detalhes</button>'+
       '<button class="btn-add" type="button" data-id="'+p.id+'">Adicionar</button></div>';
     grelha.appendChild(div);
@@ -695,6 +695,7 @@ function abrirDetalhes(id){
   document.getElementById("modalItens").innerHTML = p.itens.map(i=>"<li>"+i+"</li>").join("");
   document.getElementById("modalPreco").textContent = fmt(p.preco);
   document.getElementById("modalAntigo").textContent = fmt(p.antigo);
+  document.getElementById("modalBadge").textContent = "-" + Math.round((1 - p.preco / p.antigo) * 100) + "%";
   document.getElementById("modalProduto").classList.remove("escondido");
 }
 function fecharDetalhes(){ document.getElementById("modalProduto").classList.add("escondido"); }
