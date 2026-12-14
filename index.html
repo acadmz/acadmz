@@ -188,6 +188,13 @@
       <div class="form-grelha">
         <div><label class="campo" for="twNorma">Norma de citações e referências</label>
           <select class="campo" id="twNorma"><option value="apa">APA (7.ª edição)</option><option value="abnt">ABNT</option></select></div>
+        <div><label class="campo" for="twIdioma">Idioma do trabalho</label>
+          <select class="campo" id="twIdioma">
+            <option value="pt" selected>Português</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+          <p class="vazio" style="padding-top:2px">Escreva o problema e os objetivos já neste idioma.</p></div>
         <div><label class="campo" for="twTipo">Tipo de trabalho</label>
           <select class="campo" id="twTipo">
             <option>Monografia</option><option>Trabalho de Conclusão de Curso (TCC)</option>
@@ -372,7 +379,8 @@ function trabalhoDesbloqueado(){
   } catch(e) { return false; }
 }
 function previaBloqueada(html){
-  const idx = html.indexOf("Revisão de Literatura");
+  const idxCandidatos = ["Revisão de Literatura", "Literature Review", "Revue de littérature"].map(t=>html.indexOf(t)).filter(i=>i>0);
+  const idx = idxCandidatos.length ? Math.min(...idxCandidatos) : -1;
   const corte = idx > 0 ? html.lastIndexOf("<h1>", idx) : 8000;
   const base = html.slice(0, corte > 0 ? corte : 8000);
   const aviso = '<div style="border:2px dashed #0f2a44;border-radius:12px;padding:18px;margin-top:18pt;text-align:center;font-family:Arial,sans-serif">' +
@@ -455,6 +463,103 @@ function gerarTrabalho(){
   const numH2 = (n, m, t) => escHtmlTW(numerar ? (n + "." + m + ". " + t) : t);
   const numH3 = (n, m, k, t) => escHtmlTW(numerar ? (n + "." + m + "." + k + ". " + t) : t);
   const citExemplo = ehAPA ? "(Autor, ano)" : "(AUTOR, ano)";
+  const idioma = twVal("twIdioma") || "pt";
+  const TXT = {
+    pt: {
+      resumo:"Resumo", palavras:"Palavras-chave", introducao:"Introdução", revisao:"Revisão de Literatura", metodo:"Método",
+      resultados:"Resultados e Discussão", conclusao:"Conclusão", referencias:"Referências", apendice:"Apêndice", apendices:"Apêndices", sumario:"SUMÁRIO",
+      topico:(t,tit)=>"Este tópico aborda " + t + " no âmbito de " + tit + ". [Desenvolva esta secção com as suas leituras e citações: presente os autores, compare as perspetivas e termine com a síntese que liga o tópico ao seu problema.]",
+      topicoComplexo:(t,tit,prob,cit)=>"Este tópico aborda " + t + " no âmbito de " + tit + ". [Desenvolva esta secção com citações no formato " + cit + ", confrontando autores e relacionando-os com o problema: " + prob + ".]",
+      aspectoPara:(asp,t,obj)=>"Em relação a " + asp + " de " + t + ", [apresente a evidência da literatura, os exemplos do seu contexto e as citações correspondentes] antes de concluir este ponto ligando-o ao objetivo de " + obj + ".",
+      analiseTit:(asp,tema)=>"Análise complementar: " + asp + " em " + tema,
+      analisePara:(asp,tema,cit,ctx,prob)=>"[Desenvolva aqui a análise complementar sobre " + asp + " de " + tema + ", com citações " + cit + ", exemplos do contexto de " + ctx + " e ligação ao problema: " + prob + ". Relacione esta análise com os objetivos específicos, indique que evidência local a confirmaria ou limitaria e registe as limitações desta leitura.]",
+      aspectos:["contexto e conceitos","evidência e desafios","implicações para o estudo","determinantes sociais","organização dos serviços","recomendações práticas"],
+      resultadosVazio:"[Inserir aqui os resultados reais da sua pesquisa, com tabelas/figuras numeradas e fontes dos dados]",
+      conclusaoVazia:(obj)=>"Em síntese, este trabalho procurou responder ao problema formulado e atingir o objetivo de " + obj + ". [Complete com as conclusões por objetivo e as recomendações práticas.]",
+      metodoLocal:(l,p)=>"O estudo foi realizado em " + l + (p ? ", no período de " + p : "") + ".",
+      metodoAbordagem:(a,d)=>"Quanto à abordagem, trata-se de uma investigação " + a + (d ? ", com desenho " + d : "") + ".",
+      metodoPop:(pop)=>"A população e amostra foram constituídas por " + pop + ".",
+      metodoInst:(inst,ap)=>"Os dados foram recolhidos com recurso a " + inst + " (" + ap + ").",
+      metodoFinal:"[Descreva o tratamento e a análise dos dados, os procedimentos de campo e as questões éticas (consentimento informado e anonimato).]",
+      metodoExtra1:"O cenário do estudo deve ser caracterizado quanto às unidades envolvidas, ao fluxo de utentes e aos recursos disponíveis, de modo a permitir ao leitor compreender o contexto em que os dados foram produzidos.",
+      metodoExtra2:"Foram aplicados procedimentos de garantia de qualidade, incluindo revisão dos instrumentos, verificação de omissões e registo da taxa de resposta, antes da análise.",
+      metodoExtra3:"As limitações metodológicas, incluindo o tipo de amostragem e o possível viés de resposta, são reconhecidas e tidas em conta na interpretação dos resultados.",
+      discPlaceholder:"[Discuta os resultados confrontando-os com os autores da revisão de literatura.]",
+      disc1T:"Interpretação dos resultados", disc1:(prob)=>"[Interprete cada resultado principal ligando-o aos objetivos e ao problema: " + prob + ".]",
+      disc2T:"Confronto com a literatura", disc2:(cit)=>"[Compare os seus achados com os autores da revisão, indicando convergências e divergências com citações " + cit + ".]",
+      disc3T:"Limitações e implicações", disc3:"[Registe as limitações do estudo e as implicações práticas e teóricas dos resultados.]",
+      resumoTexto:(tipo,tit,prob,obj)=>"O presente " + tipo + " tem como tema: " + tit + ". " + prob + " O objetivo foi " + obj + ". [Complete com o método, os principais resultados e a conclusão.]",
+      objetivoGeral:(o)=>"O objetivo geral deste trabalho é " + o + ".",
+      objetivosIntro:"Os objetivos específicos são:",
+      justificativaVazia:"[Descreva aqui a justificativa e a relevância do tema para o contexto estudado.]",
+      instrumento:(inst)=>"Instrumento de recolha de dados" + (inst ? " (" + inst + ")" : "") + ".",
+      instrumentoVazio:"[Inclua aqui o questionário/guião completo utilizado.]",
+      consentimento:"Modelo de termo de consentimento informado: declaração de participação voluntária, anonimato e confidencialidade, com assinatura da participante e do pesquisador."
+    },
+    en: {
+      resumo:"Abstract", palavras:"Keywords", introducao:"Introduction", revisao:"Literature Review", metodo:"Method",
+      resultados:"Results and Discussion", conclusao:"Conclusion", referencias:"References", apendice:"Appendix", apendices:"Appendices", sumario:"TABLE OF CONTENTS",
+      topico:(t,tit)=>"This topic addresses " + t + " within the scope of " + tit + ". [Develop this section with your readings and citations: present the authors, compare perspectives and end with a synthesis linking the topic to your problem.]",
+      topicoComplexo:(t,tit,prob,cit)=>"This topic addresses " + t + " within the scope of " + tit + ". [Develop this section with citations in the format " + cit + ", comparing authors and relating them to the problem: " + prob + ".]",
+      aspectoPara:(asp,t,obj)=>"Regarding " + asp + " of " + t + ", [present the literature evidence, examples from your context and the corresponding citations] before concluding this point by linking it to the objective of " + obj + ".",
+      analiseTit:(asp,tema)=>"Complementary analysis: " + asp + " in " + tema,
+      analisePara:(asp,tema,cit,ctx,prob)=>"[Develop here the complementary analysis of " + asp + " in " + tema + ", with citations " + cit + ", examples from the context of " + ctx + " and a link to the problem: " + prob + ". Relate this analysis to the specific objectives, state what local evidence would confirm or limit it, and record the limitations of this reading.]",
+      aspectos:["context and concepts", "evidence and challenges", "implications for the study", "social determinants", "organization of services", "practical recommendations"],
+      resultadosVazio:"[Insert here the real results of your research, with numbered tables/figures and data sources]",
+      conclusaoVazia:(obj)=>"In summary, this work sought to answer the formulated problem and achieve the objective of " + obj + ". [Complete with the conclusions per objective and practical recommendations.]",
+      metodoLocal:(l,p)=>"The study was conducted in " + l + (p ? ", during the period from " + p : "") + ".",
+      metodoAbordagem:(a,d)=>"As for the approach, this is a " + a + " investigation" + (d ? ", with a " + d + " design" : "") + ".",
+      metodoPop:(pop)=>"The population and sample consisted of " + pop + ".",
+      metodoInst:(inst,ap)=>"Data were collected using " + inst + " (" + ap + ").",
+      metodoFinal:"[Describe data treatment and analysis, field procedures and ethical issues (informed consent and anonymity).]",
+      metodoExtra1:"The study setting should be characterized in terms of the units involved, user flow and available resources, so readers can understand the context in which the data were produced.",
+      metodoExtra2:"Quality assurance procedures were applied, including instrument review, omission checks and response-rate recording, before analysis.",
+      metodoExtra3:"Methodological limitations, including the sampling type and possible response bias, are acknowledged and taken into account when interpreting the results.",
+      discPlaceholder:"[Discuss the results by confronting them with the authors from the literature review.]",
+      disc1T:"Interpretation of the results", disc1:(prob)=>"[Interpret each main result by linking it to the objectives and the problem: " + prob + ".]",
+      disc2T:"Comparison with the literature", disc2:(cit)=>"[Compare your findings with the review authors, indicating convergences and divergences with citations " + cit + ".]",
+      disc3T:"Limitations and implications", disc3:"[Record the study limitations and the practical and theoretical implications of the results.]",
+      resumoTexto:(tipo,tit,prob,obj)=>"This work addresses the following theme: " + tit + ". " + prob + " The objective was to " + obj + ". [Complete with the method, main results and conclusion.]",
+      objetivoGeral:(o)=>"The general objective of this work is to " + o + ".",
+      objetivosIntro:"The specific objectives are:",
+      justificativaVazia:"[Describe here the justification and relevance of the topic to the studied context.]",
+      instrumento:(inst)=>"Data collection instrument" + (inst ? " (" + inst + ")" : "") + ".",
+      instrumentoVazio:"[Include here the complete questionnaire/guide used.]",
+      consentimento:"Model informed consent form: declaration of voluntary participation, anonymity and confidentiality, with the participant's and researcher's signatures."
+    },
+    fr: {
+      resumo:"Résumé", palavras:"Mots-clés", introducao:"Introduction", revisao:"Revue de littérature", metodo:"Méthode",
+      resultados:"Résultats et discussion", conclusao:"Conclusion", referencias:"Références", apendice:"Annexe", apendices:"Annexes", sumario:"TABLE DES MATIÈRES",
+      topico:(t,tit)=>"Ce thème aborde " + t + " dans le cadre de " + tit + ". [Développez cette section avec vos lectures et citations : présentez les auteurs, comparez les perspectives et terminez par une synthèse reliant le thème à votre problème.]",
+      topicoComplexo:(t,tit,prob,cit)=>"Ce thème aborde " + t + " dans le cadre de " + tit + ". [Développez cette section avec des citations au format " + cit + ", en confrontant les auteurs et en les reliant au problème : " + prob + ".]",
+      aspectoPara:(asp,t,obj)=>"En ce qui concerne " + asp + " de " + t + ", [présentez les preuves de la littérature, des exemples de votre contexte et les citations correspondantes] avant de conclure ce point en le reliant à l'objectif de " + obj + ".",
+      analiseTit:(asp,tema)=>"Analyse complémentaire : " + asp + " dans " + tema,
+      analisePara:(asp,tema,cit,ctx,prob)=>"[Développez ici l'analyse complémentaire sur " + asp + " dans " + tema + ", avec des citations " + cit + ", des exemples du contexte de " + ctx + " et un lien avec le problème : " + prob + ". Reliez cette analyse aux objectifs spécifiques, indiquez quelle preuve locale la confirmerait ou la limiterait, et notez les limites de cette lecture.]",
+      aspectos:["contexte et concepts", "preuves et défis", "implications pour l'étude", "déterminants sociaux", "organisation des services", "recommandations pratiques"],
+      resultadosVazio:"[Insérez ici les résultats réels de votre recherche, avec des tableaux/figures numérotés et les sources des données]",
+      conclusaoVazia:(obj)=>"En résumé, ce travail a cherché à répondre au problème formulé et à atteindre l'objectif de " + obj + ". [Complétez avec les conclusions par objectif et les recommandations pratiques.]",
+      metodoLocal:(l,p)=>"L'étude a été réalisée à " + l + (p ? ", au cours de la période de " + p : "") + ".",
+      metodoAbordagem:(a,d)=>"Quant à l'approche, il s'agit d'une recherche " + a + (d ? ", avec un protocole " + d : "") + ".",
+      metodoPop:(pop)=>"La population et l'échantillon étaient composés de " + pop + ".",
+      metodoInst:(inst,ap)=>"Les données ont été recueillies à l'aide de " + inst + " (" + ap + ").",
+      metodoFinal:"[Décrivez le traitement et l'analyse des données, les procédures de terrain et les questions éthiques (consentement éclairé et anonymat).]",
+      metodoExtra1:"Le cadre de l'étude doit être caractérisé quant aux unités impliquées, au flux d'usagers et aux ressources disponibles, afin que le lecteur comprenne le contexte de production des données.",
+      metodoExtra2:"Des procédures d'assurance qualité ont été appliquées, notamment la révision des instruments, le contrôle des omissions et l'enregistrement du taux de réponse, avant l'analyse.",
+      metodoExtra3:"Les limites méthodologiques, y compris le type d'échantillonnage et le possible biais de réponse, sont reconnues et prises en compte dans l'interprétation des résultats.",
+      discPlaceholder:"[Discutez les résultats en les confrontant aux auteurs de la revue de littérature.]",
+      disc1T:"Interprétation des résultats", disc1:(prob)=>"[Interprétez chaque résultat principal en le reliant aux objectifs et au problème : " + prob + ".]",
+      disc2T:"Confrontation avec la littérature", disc2:(cit)=>"[Comparez vos résultats avec les auteurs de la revue, en indiquant convergences et divergences avec des citations " + cit + ".]",
+      disc3T:"Limites et implications", disc3:"[Notez les limites de l'étude et les implications pratiques et théoriques des résultats.]",
+      resumoTexto:(tipo,tit,prob,obj)=>"Ce travail porte sur le thème suivant : " + tit + ". " + prob + " L'objectif était de " + obj + ". [Complétez avec la méthode, les principaux résultats et la conclusion.]",
+      objetivoGeral:(o)=>"L'objectif général de ce travail est de " + o + ".",
+      objetivosIntro:"Les objectifs spécifiques sont :",
+      justificativaVazia:"[Décrivez ici la justification et la pertinence du thème pour le contexte étudié.]",
+      instrumento:(inst)=>"Instrument de collecte de données" + (inst ? " (" + inst + ")" : "") + ".",
+      instrumentoVazio:"[Incluez ici le questionnaire/guide complet utilisé.]",
+      consentimento:"Modèle de formulaire de consentement éclairé : déclaration de participation volontaire, anonymat et confidentialité, avec les signatures de la participante et de la chercheuse."
+    }
+  };
+  const L = TXT[idioma] || TXT.pt;
 
   const referencias = fontes.length ? fontes : (ehAPA
     ? ["Gil, A. C. (2008). Métodos e técnicas de pesquisa social (6a ed.). Atlas.",
@@ -471,21 +576,18 @@ function gerarTrabalho(){
   let topicosHtml = topicos.map((t, i)=>{
     const m = i + 1;
     return "<h2>" + numH2(2, m, t) + "</h2>" +
-      "<p>Este tópico aborda " + escHtmlTW(t) + " no âmbito de " + escHtmlTW(tituloCompleto) +
-      ". [Desenvolva esta secção com as suas leituras e citações: presente os autores, compare as perspetivas e termine com a síntese que liga o tópico ao seu problema.]</p>";
+      "<p>" + escHtmlTW(L.topico(t, tituloCompleto)) + "</p>";
   }).join("");
 
   if (complexo) {
-    const aspectos = ["contexto e conceitos", "evidência e desafios", "implicações para o estudo", "determinantes sociais", "organização dos serviços", "recomendações práticas"];
+    const aspectos = L.aspectos;
     topicosHtml = topicos.map((t, i)=>{
       const m = i + 1;
       let parte = "<h2>" + numH2(2, m, t) + "</h2>" +
-        "<p>Este tópico aborda " + escHtmlTW(t) + " no âmbito de " + escHtmlTW(tituloCompleto) +
-        ". [Desenvolva esta secção com citações no formato " + escHtmlTW(citExemplo) + ", confrontando autores e relacionando-os com o problema: " + escHtmlTW(problema) + ".]</p>";
+        "<p>" + escHtmlTW(L.topicoComplexo(t, tituloCompleto, problema, citExemplo)) + "</p>";
       aspectos.forEach((asp, k)=>{
         parte += "<h3>" + numH3(2, m, k + 1, t + " - " + asp) + "</h3>" +
-          "<p>Em relação a " + escHtmlTW(asp) + " de " + escHtmlTW(t) + ", [apresente a evidência da literatura, os exemplos do seu contexto e as citações correspondentes] " +
-          "antes de concluir este ponto ligando-o ao objetivo de " + escHtmlTW(objetivo) + ".</p>";
+          "<p>" + escHtmlTW(L.aspectoPara(asp, t, objetivo)) + "</p>";
       });
       return parte;
     }).join("");
@@ -499,10 +601,8 @@ function gerarTrabalho(){
       for (let b = 0; b < blocos; b++) {
         const tema = topicos[b % topicos.length];
         const asp = aspectos[b % aspectos.length];
-        extra += "<h2>" + numH2(2, topicos.length + b + 1, "Análise complementar: " + asp + " em " + tema) + "</h2>" +
-          "<p>[Desenvolva aqui a análise complementar sobre " + escHtmlTW(asp) + " de " + escHtmlTW(tema) +
-          ", com citações " + escHtmlTW(citExemplo) + ", exemplos do contexto de " + escHtmlTW(localEstudo || local) +
-          " e ligação ao problema: " + escHtmlTW(problema) + ". Relacione esta análise com os objetivos específicos, indique que evidência local a confirmaria ou limitaria e registe as limitações desta leitura.]</p>";
+        extra += "<h2>" + numH2(2, topicos.length + b + 1, L.analiseTit(asp, tema)) + "</h2>" +
+          "<p>" + escHtmlTW(L.analisePara(asp, tema, citExemplo, localEstudo || local, problema)) + "</p>";
       }
       topicosHtml += extra;
     }
@@ -510,29 +610,28 @@ function gerarTrabalho(){
 
   const resultadosHtml = resultadosTxt
     ? resultadosTxt.split(/\n+/).map(p=>"<p>" + escHtmlTW(p) + "</p>").join("")
-    : "<p>[Inserir aqui os resultados reais da sua pesquisa, com tabelas/figuras numeradas e fontes dos dados]</p>";
+    : "<p>" + escHtmlTW(L.resultadosVazio) + "</p>";
 
   const conclusaoHtml = conclusaoTxt
     ? conclusaoTxt.split(/\n+/).map(p=>"<p>" + escHtmlTW(p) + "</p>").join("")
-    : "<p>Em síntese, este trabalho procurou responder ao problema formulado e atingir o objetivo de " + escHtmlTW(objetivo) +
-      ". [Complete com as conclusões por objetivo e as recomendações práticas.]</p>";
+    : "<p>" + escHtmlTW(L.conclusaoVazia(objetivo)) + "</p>";
 
   const metodoPartes = [];
-  if (localEstudo || periodo) metodoPartes.push("O estudo foi realizado em " + escHtmlTW(localEstudo || "[local do estudo]") + (periodo ? ", no período de " + escHtmlTW(periodo) : "") + ".");
-  metodoPartes.push("Quanto à abordagem, trata-se de uma investigação " + escHtmlTW(abordagem) + (desenho ? ", com desenho " + escHtmlTW(desenho).toLowerCase() : "") + ".");
-  if (populacao) metodoPartes.push("A população e amostra foram constituídas por " + escHtmlTW(populacao) + ".");
-  if (instrumentos) metodoPartes.push("Os dados foram recolhidos com recurso a " + escHtmlTW(instrumentos) + " (Apêndice A).");
-  metodoPartes.push("[Descreva o tratamento e a análise dos dados, os procedimentos de campo e as questões éticas (consentimento informado e anonimato).]");
+  if (localEstudo || periodo) metodoPartes.push(escHtmlTW(L.metodoLocal(localEstudo || "[local do estudo]", periodo)));
+  metodoPartes.push(escHtmlTW(L.metodoAbordagem(abordagem, desenho ? desenho.toLowerCase() : "")));
+  if (populacao) metodoPartes.push(escHtmlTW(L.metodoPop(populacao)));
+  if (instrumentos) metodoPartes.push(escHtmlTW(L.metodoInst(instrumentos, L.apendice + " A")));
+  metodoPartes.push(escHtmlTW(L.metodoFinal));
   if (complexo) {
-    metodoPartes.push("O cenário do estudo deve ser caracterizado quanto às unidades envolvidas, ao fluxo de utentes e aos recursos disponíveis, de modo a permitir ao leitor compreender o contexto em que os dados foram produzidos.");
-    metodoPartes.push("Foram aplicados procedimentos de garantia de qualidade, incluindo revisão dos instrumentos, verificação de omissões e registo da taxa de resposta, antes da análise.");
-    metodoPartes.push("As limitações metodológicas, incluindo o tipo de amostragem e o possível viés de resposta, são reconhecidas e tidas em conta na interpretação dos resultados.");
+    metodoPartes.push(escHtmlTW(L.metodoExtra1));
+    metodoPartes.push(escHtmlTW(L.metodoExtra2));
+    metodoPartes.push(escHtmlTW(L.metodoExtra3));
   }
 
   const discussaoExtraHtml = complexo
-    ? "<h2>" + numH2(4, 1, "Interpretação dos resultados") + "</h2><p>[Interprete cada resultado principal ligando-o aos objetivos e ao problema: " + escHtmlTW(problema) + ".]</p>" +
-      "<h2>" + numH2(4, 2, "Confronto com a literatura") + "</h2><p>[Compare os seus achados com os autores da revisão, indicando convergências e divergências com citações " + escHtmlTW(citExemplo) + ".]</p>" +
-      "<h2>" + numH2(4, 3, "Limitações e implicações") + "</h2><p>[Registe as limitações do estudo e as implicações práticas e teóricas dos resultados.]</p>"
+    ? "<h2>" + numH2(4, 1, L.disc1T) + "</h2><p>" + escHtmlTW(L.disc1(problema)) + "</p>" +
+      "<h2>" + numH2(4, 2, L.disc2T) + "</h2><p>" + escHtmlTW(L.disc2(citExemplo)) + "</p>" +
+      "<h2>" + numH2(4, 3, L.disc3T) + "</h2><p>" + escHtmlTW(L.disc3) + "</p>"
     : "";
 
   let folhaTitulo;
@@ -544,7 +643,7 @@ function gerarTrabalho(){
       (fac ? '<div class="centro">' + escHtmlTW(fac) + '</div>' : '') +
       (curso ? '<div class="centro">' + escHtmlTW(curso) + '</div>' : '') +
       '<div class="centro" style="margin-top:28px">' + escHtmlTW(docente) + '</div>' +
-      '<div class="centro">' + escHtmlTW(mes ? ((mes + " de " + ano)) : ano) + '</div>';
+      '<div class="centro">' + escHtmlTW(mes ? (idioma === "pt" ? (mes + " de " + ano) : (mes + " " + ano)) : ano) + '</div>';
   } else {
     folhaTitulo =
       '<div class="centro maiusc"><b>' + escHtmlTW(inst) + '</b></div>' +
@@ -557,12 +656,12 @@ function gerarTrabalho(){
   }
 
   const sumarioItens = [
-    numH1(1, "Introdução"), numH1(2, "Revisão de Literatura"),
+    numH1(1, L.introducao), numH1(2, L.revisao),
     ...topicos.map((t,i)=>numH2(2, i+1, t)),
-    numH1(3, "Método"), numH1(4, "Resultados e Discussão"), numH1(5, "Conclusão"), "Referências", "Apêndices"
+    numH1(3, L.metodo), numH1(4, L.resultados), numH1(5, L.conclusao), L.referencias, L.apendices
   ];
   const sumarioHtml = ehAPA ? "" :
-    '<h1>SUMÁRIO</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("");
+    '<h1>' + escHtmlTW(L.sumario) + '</h1>' + sumarioItens.map(s=>'<p class="sem-recuo">' + s + "</p>").join("");
 
   const html =
   "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'>" +
@@ -593,36 +692,35 @@ function gerarTrabalho(){
   "</style></head><body>" +
   '<div class="pagina-capa">' + folhaTitulo + '</div>' +
   '<div class="pagina-romana">' +
-  "<h1>Resumo</h1>" +
-  '<p class="resumo-sem-recuo">O presente ' + escHtmlTW(tipo.toLowerCase()) + " tem como tema: " + escHtmlTW(tituloCompleto) + ". " +
-    escHtmlTW(problema) + " O objetivo foi " + escHtmlTW(objetivo) + ". [Complete com o método, os principais resultados e a conclusão.]</p>" +
-  '<p class="sem-recuo" style="margin-left:1.27cm;text-indent:-1.27cm"><i>Palavras-chave:</i> [palavra-chave 1]. [palavra-chave 2]. [palavra-chave 3].</p>' +
+  "<h1>" + escHtmlTW(L.resumo) + "</h1>" +
+  '<p class="resumo-sem-recuo">' + escHtmlTW(L.resumoTexto(tipo.toLowerCase(), tituloCompleto, problema, objetivo)) + "</p>" +
+  '<p class="sem-recuo" style="margin-left:1.27cm;text-indent:-1.27cm"><i>' + escHtmlTW(L.palavras) + ':</i> [palavra-chave 1]. [palavra-chave 2]. [palavra-chave 3].</p>' +
   (sumarioHtml ? '<div class="quebra"></div>' + sumarioHtml : '') +
   '</div>' +
   '<div class="pagina-texto">' +
   '<p class="centro" style="font-weight:bold">' + escHtmlTW(tituloCompleto) + "</p>" +
-  "<h1>" + numH1(1, "Introdução") + "</h1>" +
+  "<h1>" + numH1(1, L.introducao) + "</h1>" +
   "<p>" + escHtmlTW(problema) + "</p>" +
-  "<p>O objetivo geral deste trabalho é " + escHtmlTW(objetivo) + ".</p>" +
-  "<p>Os objetivos específicos são:</p>" + objetivosHtml +
-  "<p>" + escHtmlTW(justificativa || "[Descreva aqui a justificativa e a relevância do tema para o contexto estudado.]") + "</p>" +
-  "<h1>" + numH1(2, "Revisão de Literatura") + "</h1>" + topicosHtml +
-  "<h1>" + numH1(3, "Método") + "</h1>" +
+  "<p>" + escHtmlTW(L.objetivoGeral(objetivo)) + "</p>" +
+  "<p>" + escHtmlTW(L.objetivosIntro) + "</p>" + objetivosHtml +
+  "<p>" + escHtmlTW(justificativa || L.justificativaVazia) + "</p>" +
+  "<h1>" + numH1(2, L.revisao) + "</h1>" + topicosHtml +
+  "<h1>" + numH1(3, L.metodo) + "</h1>" +
   metodoPartes.map(p=>"<p>" + p + "</p>").join("") +
-  "<h1>" + numH1(4, "Resultados e Discussão") + "</h1>" + resultadosHtml +
-  "<p>[Discuta os resultados confrontando-os com os autores da revisão de literatura.]</p>" + discussaoExtraHtml +
-  "<h1>" + numH1(5, "Conclusão") + "</h1>" + conclusaoHtml +
+  "<h1>" + numH1(4, L.resultados) + "</h1>" + resultadosHtml +
+  "<p>" + escHtmlTW(L.discPlaceholder) + "</p>" + discussaoExtraHtml +
+  "<h1>" + numH1(5, L.conclusao) + "</h1>" + conclusaoHtml +
   '</div>' +
   '<div class="pagina-postexto">' +
-  "<h1>Referências</h1>" +
+  "<h1>" + escHtmlTW(L.referencias) + "</h1>" +
   referencias.map(r=>'<p class="ref">' + escHtmlTW(r) + "</p>").join("") +
   '<div class="quebra"></div>' +
-  "<h1>Apêndice A</h1>" +
-  "<p>Instrumento de recolha de dados" + (instrumentos ? " (" + escHtmlTW(instrumentos) + ")" : "") + ".</p>" +
-  "<p>[Inclua aqui o questionário/guião completo utilizado.]</p>" +
+  "<h1>" + escHtmlTW(L.apendice) + " A</h1>" +
+  "<p>" + escHtmlTW(L.instrumento(instrumentos)) + "</p>" +
+  "<p>" + escHtmlTW(L.instrumentoVazio) + "</p>" +
   '<div class="quebra"></div>' +
-  "<h1>Apêndice B</h1>" +
-  "<p>Modelo de termo de consentimento informado: declaração de participação voluntária, anonimato e confidencialidade, com assinatura da participante e do pesquisador.</p>" +
+  "<h1>" + escHtmlTW(L.apendice) + " B</h1>" +
+  "<p>" + escHtmlTW(L.consentimento) + "</p>" +
   '</div>' +
   "</body></html>";
 
@@ -634,7 +732,7 @@ function gerarTrabalho(){
   document.getElementById("twBaixar").disabled = !destravado;
   document.getElementById("twImprimir").disabled = !destravado;
   document.getElementById("twStatus").textContent =
-    "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ") - estimativa: ~" + pagEst + " páginas" +
+    "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ", idioma " + idioma.toUpperCase() + ") - estimativa: ~" + pagEst + " páginas" +
     (intervaloPag ? " (intervalo pretendido: " + intervaloPag + ")" : "") +
     " (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. " +
     (destravado ? "Descarrega liberada para esta referência." : "Pré-visualização parcial: pague e introduza o código de acesso para ler e descarregar o trabalho completo.");
@@ -684,7 +782,7 @@ async function construirDocx(){
     const classes = el.classList ? [...el.classList] : [];
     const estilo = el.getAttribute && el.getAttribute("style") || "";
     if (tag === "H1") {
-      const quebraAntes = (seccao && seccao.includes("postexto") && texto.startsWith("Apêndice")) ||
+      const quebraAntes = (seccao && seccao.includes("postexto") && /^(Apêndice|Appendix|Annexe)\b/.test(texto)) ||
         (seccao && seccao.includes("romana") && texto.toUpperCase() === "SUMÁRIO");
       return new lib.Paragraph({heading: lib.HeadingLevel.HEADING_1, pageBreakBefore: quebraAntes, alignment: lib.AlignmentType.CENTER, spacing: {before: 240, after: 120, line: ehAPA ? 480 : 360}, children: runsDoNo(el, lib, {bold: true})});
     }
