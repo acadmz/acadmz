@@ -61,7 +61,8 @@
   .produto h3{margin:8px 0 6px;font-size:18px;color:var(--navy)}
   .produto p.desc{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.5}
   .produto ul{margin:0 0 14px;padding-left:18px;color:var(--mut);font-size:13px;line-height:1.6}
-  .produto .rodape{margin-top:auto;display:flex;align-items:center;gap:10px}
+  .produto .rodape{margin-top:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .produto .preco{white-space:nowrap}
   .preco{font-size:20px;font-weight:800;color:var(--navy)}
   .preco-antigo{font-size:13px;color:#9aa7b4;text-decoration:line-through}
   .badge{background:var(--gold2);color:#221a05;font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px}
@@ -157,7 +158,7 @@
     <a class="logo" href="#">Acad<span>MZ</span></a>
     <nav class="menu">
       <a href="#gerador-trabalho">Gerar trabalho</a>
-      <a href="#produtos">Produtos</a>
+      <a href="#produtos">Serviços</a>
       <a href="#como">Como funciona</a>
       <a href="#videos">Vídeos</a>
       <a href="#amostras">Amostras</a>
@@ -173,7 +174,7 @@
     <p>Escreva o tema, o problema e os objetivos - o sistema monta o trabalho completo formatado em APA ou ABNT.</p>
     <div class="acoes">
       <a class="btn btn-gold" href="#gerador-trabalho">Gerar meu trabalho</a>
-      <a class="btn btn-line" href="#produtos">Ver produtos</a>
+      <a class="btn btn-line" href="#produtos">Serviços de ajuda</a>
     </div>
     <div class="hero-stats">
       <div><b>Entrega hoje</b><span>por WhatsApp/e-mail</span></div>
@@ -267,17 +268,13 @@
 
 <section id="produtos">
   <div class="wrap">
-    <h2 class="titulo">Produtos e serviços</h2>
-    <p class="sub">Ficheiros editáveis em Word e serviços de formatação/revisão com o seu conteúdo. Preços em meticais (MT).</p>
+    <h2 class="titulo">Serviços de ajuda (opcional)</h2>
+    <p class="sub">A ferramenta é gratuita. Se precisar, formatamos e revemos o seu próprio texto. Preços em meticais (MT).</p>
     <div class="filtros" id="filtros">
-      <button class="chip ativo" data-cat="todos" type="button">Todos</button>
-      <button class="chip" data-cat="modelos" type="button">Modelos Word</button>
-      <button class="chip" data-cat="servicos" type="button">Formatação e revisão</button>
-      <button class="chip" data-cat="guias" type="button">Guias e planilhas</button>
-      <span class="pesquisa"><input id="pesquisa" type="search" placeholder="Pesquisar produto..." aria-label="Pesquisar produto"></span>
+      <span class="pesquisa"><input id="pesquisa" type="search" placeholder="Pesquisar serviço..." aria-label="Pesquisar serviço"></span>
     </div>
     <div class="grelha" id="grelha"></div>
-    <p class="vazio escondido" id="semResultados">Nenhum produto encontrado para a pesquisa.</p>
+    <p class="vazio escondido" id="semResultados">Nenhum serviço encontrado para a pesquisa.</p>
   </div>
 </section>
 
@@ -393,7 +390,7 @@
   <div class="wrap">
     <h2 class="titulo">Perguntas frequentes</h2>
     <p class="sub">Dúvidas comuns antes de comprar.</p>
-    <details><summary>Os modelos funcionam em que programas?</summary><p>Os ficheiros são Word (.docx) editáveis no Microsoft Word, Google Docs e LibreOffice. Incluem capa, folha de rosto, sumário automático, citações e referências já formatadas.</p></details>
+    <details><summary>Em que formato recebo o trabalho?</summary><p>O gerador descarrega um Word (.docx) editável no Microsoft Word, Google Docs e LibreOffice, já com capa/folha de título, capítulos numerados, citações, referências e apêndices formatados.</p></details>
     <details><summary>Quanto tempo demora a entrega?</summary><p>Modelos e guias: logo após a confirmação do pagamento. Serviços de formatação/revisão: normalmente em 24–72 horas, conforme a extensão e o prazo combinado.</p></details>
     <details><summary>Posso pedir alterações depois?</summary><p>Sim. Pequenos ajustes de formatação estão incluídos. Alterações de conteúdo extensas (novos capítulos, reescrita) são cotadas à parte, com orçamento prévio.</p></details>
     <details><summary>Como pago?</summary><p>M-Pesa, e-Mola ou transferência bancária. PayPal em breve, para clientes fora de Moçambique. Enviamos os dados no WhatsApp depois do pedido. Para serviços, pedimos 50% de sinal.</p></details>
@@ -585,7 +582,7 @@ function desenharProdutos(){
   const grelha = document.getElementById("grelha");
   grelha.innerHTML = "";
   let visiveis = 0;
-  PRODUTOS.forEach(p=>{
+  PRODUTOS.filter(p=>p.cat==="servicos").forEach(p=>{
     if (categoria!=="todos" && p.cat!==categoria) return;
     if (q && !(p.nome+" "+p.desc).toLowerCase().includes(q)) return;
     visiveis++;
@@ -598,8 +595,6 @@ function desenharProdutos(){
       '<div class="estrela">'+ "★".repeat(p.estrela) + "☆".repeat(5-p.estrela) + '</div>'+
       '<p class="desc">'+p.desc+'</p>'+
       '<div class="rodape"><span class="preco">'+fmt(p.preco)+'</span>'+
-      '<span class="preco-antigo">'+fmt(p.antigo)+'</span>'+
-      '<span class="badge">-' + Math.round((1 - p.preco / p.antigo) * 100) + '%</span>'+
       '<button class="btn-detalhes" type="button" data-id="'+p.id+'">Detalhes</button>'+
       '<button class="btn-add" type="button" data-id="'+p.id+'">Adicionar</button></div>';
     grelha.appendChild(div);
