@@ -257,6 +257,27 @@
         <button class="btn" id="twImprimir" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff" disabled>Imprimir / PDF</button>
       </div>
       <p class="vazio" id="twStatus"></p>
+
+      <div style="border:2px solid var(--navy);border-radius:14px;padding:16px;margin-top:14px;background:#f8fafc">
+        <h3 style="margin:0 0 6px;color:var(--navy)">Pagar para desbloquear o trabalho completo</h3>
+        <p class="vazio" style="padding-top:0">A pré-visualização é gratuita. Para descarregar o Word completo, registe o pedido, pague e introduza o código de acesso enviado após a confirmação do pagamento.</p>
+        <p style="margin:0 0 10px;font-size:15px">Valor estimado: <b id="pgValor" style="color:var(--navy)">MT 0</b> <span class="vazio" id="pgResumo"></span></p>
+        <label class="campo" for="pgMetodo">Método de pagamento</label>
+        <select class="campo" id="pgMetodo" style="max-width:320px">
+          <option>M-Pesa</option><option>e-Mola</option><option disabled>PayPal (em breve)</option>
+        </select>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-gold" id="pgRegistar" type="button">Registar pedido e falar no WhatsApp</button>
+        </div>
+        <p class="vazio" id="pgRef" style="padding-bottom:0"></p>
+        <label class="campo" for="pgCodigo">Código de acesso (recebido após o pagamento)</label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input class="campo" id="pgCodigo" type="text" placeholder="ACAD-XXXXXXXX" style="max-width:260px;text-transform:uppercase">
+          <button class="btn" id="pgDesbloquear" type="button" style="border:2px solid var(--navy);color:var(--navy);background:#fff">Desbloquear descarga</button>
+        </div>
+        <p class="vazio" id="pgStatus" style="padding-bottom:0"></p>
+      </div>
+
       <iframe id="twPreview" title="Pré-visualização do trabalho gerado" style="width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:12px" sandbox="allow-same-origin"></iframe>
       <p class="vazio">O gerador monta a estrutura, o rascunho inicial a partir das suas descrições e a formatação APA/ABNT. Desenvolva cada secção com as suas fontes e dados reais antes de entregar — o trabalho final deve ser da sua autoria.</p>
     </div>
@@ -324,6 +345,79 @@ const escHtmlTW = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const twVal = id => (document.getElementById(id)?.value || "").trim();
 const twLines = id => twVal(id).split(/\n+/).map(s=>s.trim()).filter(Boolean);
 let ultimoTrabalhoHtml = "";
+
+/* Pagamento e desbloqueio (codigos de uso unico; hashes SHA-256) */
+const CODIGOS_HASHES = ['6d5064a058d52be1a10fc64bf14b7cac4316e7ee15a06f14897d89ac1a6afe06', '09cdb5987f740033ee36ae79d87ca0a6f8c6e02227d2086c915f5ebe016fbda9', 'b0612801b7a85a80f9785d668a9f5f21f863b14ec261ccf605e00e0adcf51bb7', 'b3159be87ade21083bdc2076638613f324d6a50591469b7aba11b175b7ba8600', '89431569f47143f17fafda512a55f6f5745ea7eb70b41e5c2e35acc73c786cdb', '71b970dd973006bd627b4c6e68505e6f517c23f7094da20094aa0d68fbacb4b2', 'beb2be5340e94de98df049330a1c83aa0e7ecd68e0faca5e199ef7269539f3df', 'b6d05b54fecdb02daf0133a881c8049e998581fd5b647bc49038cf2337c4036b', '4241fae7b61516895dfeba8e1f6f4bec1680c01885514a9ee8b8de1cddaca857', '3c50097074b536fce0953f89a8b204b3c82dcf61d6bf535cf29f7a16f390eb48', 'bd4a20711436c552d1d7f4ef3e4ac8c27fd92d0c24d3284cde495c532246fba5', '6a8ac9a7523d303a75bf8f3add72ef54032d5feba3033fe5c5342770577864d7', 'fbf0435337e8b379adec0eb099bad69d25eb812f3d556129dda4b614257af95a', 'e01fb9cb86ce4f9a8b173f5c36bf22f04a353e3c97810531c32db84bfd5ab28b', '7bad7c38d49feaf32384c7627f4df71975b62769802cbc22884dbdd21cfa9c78', '1ad6fa9723d6dcc13aec8b0264466f7d0f10dcf0e2ddce5e5045f0055f40e76b', '9b8c1804f9b41d7fd9e9967022148a3e1a493553d6865211cd42e00dc6079ef9', '1d913b02fea17ebeadb5c8e8409ae9de36a69471b0ba7ca9249dc1ab75a6d5a1', 'a372f5493f493bff2716085c1142985afe22c42fed283fdd583084f547d6b08d', 'f79c42247fa3f3dab976381170b943b64a4ee382f1425e3cf04c18377240b2b6', 'feed2d7fe38a570710bb43d4425854218a1b3dc9e815af7a91b126aff238a171', 'a8b5b2d34ed676023d324c6d6e685d17855c6be7d537fcc1398327b40393446e', 'e5fbb9bd3f0f701738b453592bfc6424b4eba84a270c5b11e68b9694df234390', '3aa0f4f6e21d78e39ec75782375c9da1c6c10415a72be91909847506a99a95be', '65828a34fed6e258cbd29998a8152393f45e242d6502d0764df0f8a723f56f5b', '46b050c263bc28942ea1e4b1b54bf44b042b92fac990e58d4d5d8a7d5fa9cdda', 'd97cf51797aa5ddfb261d3a6a330f1e09c56703e94b801bdce0b63707031cec1', '3e719c5ac576bbae391ddc84f19b1136256415ca50f6d846bc85c61ea45321f0', '129fa68b28ef2acf6acec699dc1611d3e15c6e3fedeb3253285650228426c2b6', 'a652541912ea9f27919b8996fa55b2dd41f80190b6f8c0e30b64de4ba6188418'];
+const fmtMT = v => "MT " + Number(v).toLocaleString("pt-PT");
+function valorTrabalho(){
+  const base = {"1–20 páginas":600,"21–50 páginas":1000,"51–80 páginas":1800,"81–100 páginas":2800,"101–150 páginas":4200}[twVal("twIntervalo")] || 1000;
+  const mult = twVal("twComplexo") === "complexo" ? 1.4 : 1;
+  return Math.round(base * mult / 10) * 10;
+}
+function atualizarPreco(){
+  const el = document.getElementById("pgValor");
+  const res = document.getElementById("pgResumo");
+  if (!el) return;
+  el.textContent = fmtMT(valorTrabalho());
+  if (res) res.textContent = "(" + (twVal("twIntervalo") || "intervalo por definir") + (twVal("twComplexo") === "complexo" ? ", trabalho complexo" : "") + ")";
+}
+function pedidoGuardado(){
+  try { return JSON.parse(localStorage.getItem("acadmz_pedido") || "null"); } catch(e) { return null; }
+}
+function trabalhoDesbloqueado(){
+  try {
+    const d = JSON.parse(localStorage.getItem("acadmz_desbloqueio") || "null");
+    const p = pedidoGuardado();
+    return !!(d && p && d.ref === p.ref);
+  } catch(e) { return false; }
+}
+function previaBloqueada(html){
+  const idx = html.indexOf("Revisão de Literatura");
+  const corte = idx > 0 ? html.lastIndexOf("<h1>", idx) : 8000;
+  const base = html.slice(0, corte > 0 ? corte : 8000);
+  const aviso = '<div style="border:2px dashed #0f2a44;border-radius:12px;padding:18px;margin-top:18pt;text-align:center;font-family:Arial,sans-serif">' +
+    '<p style="text-indent:0;font-weight:bold;color:#0f2a44">Trabalho completo bloqueado</p>' +
+    '<p style="text-indent:0">Pague através do painel acima e introduza o código de acesso para ler e descarregar o trabalho inteiro.</p></div>';
+  return base.includes("</body>") ? base.replace("</body>", aviso + "</body>") : base + aviso + "</body></html>";
+}
+document.getElementById("twIntervalo")?.addEventListener("change", atualizarPreco);
+document.getElementById("twComplexo")?.addEventListener("change", atualizarPreco);
+document.getElementById("pgRegistar")?.addEventListener("click", ()=>{
+  const pgStatus = document.getElementById("pgStatus");
+  if (!ultimoTrabalhoHtml) { pgStatus.textContent = "Primeiro clique em “Gerar trabalho completo” para ver a pré-visualização."; return; }
+  const metodo = twVal("pgMetodo") || "M-Pesa";
+  const arr = new Uint32Array(3);
+  crypto.getRandomValues(arr);
+  const ref = "ACAD-" + Array.from(arr).map(n => String(n % 1000).padStart(3, "0")).join("");
+  const valor = valorTrabalho();
+  const pedido = {ref, titulo: twVal("twTitulo"), valor, metodo, ts: new Date().toISOString()};
+  localStorage.setItem("acadmz_pedido", JSON.stringify(pedido));
+  document.getElementById("pgRef").textContent = "Referência do pedido: " + ref + " - " + fmtMT(valor) + " (" + metodo + ")";
+  pgStatus.textContent = "Pedido registado. Enviamos-lhe os dados da conta no WhatsApp; depois do pagamento, receberá o código de acesso desta referência.";
+  const texto = "Olá AcadMZ! Quero desbloquear um trabalho gerado.\n\nReferência: " + ref + "\nTítulo: " + pedido.titulo +
+    "\nValor: " + fmtMT(valor) + "\nMétodo: " + metodo + "\n\nEnviem-me os dados da conta para pagar.";
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
+});
+document.getElementById("pgDesbloquear")?.addEventListener("click", async ()=>{
+  const pgStatus = document.getElementById("pgStatus");
+  const pedido = pedidoGuardado();
+  if (!pedido) { pgStatus.textContent = "Registe primeiro o pedido de pagamento acima."; return; }
+  const codigo = twVal("pgCodigo").toUpperCase();
+  if (!codigo) { pgStatus.textContent = "Escreva o código de acesso recebido."; return; }
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(codigo));
+  const hash = [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  let usados = [];
+  try { usados = JSON.parse(localStorage.getItem("acadmz_codigos_usados") || "[]"); } catch(e) { usados = []; }
+  if (usados.includes(hash)) { pgStatus.textContent = "Este código já foi utilizado para descarregar um trabalho."; return; }
+  if (!CODIGOS_HASHES.includes(hash)) { pgStatus.textContent = "Código inválido. Verifique se escreveu todas as letras e números."; return; }
+  usados.push(hash);
+  localStorage.setItem("acadmz_codigos_usados", JSON.stringify(usados));
+  localStorage.setItem("acadmz_desbloqueio", JSON.stringify({ref: pedido.ref, hash, ts: new Date().toISOString()}));
+  document.getElementById("pgCodigo").value = "";
+  pgStatus.textContent = "Código aceite. O trabalho completo está desbloqueado para descarregar (uso único).";
+  gerarTrabalho();
+});
+atualizarPreco();
 
 function gerarTrabalho(){
   const norma = twVal("twNorma") || "apa";
@@ -535,13 +629,15 @@ function gerarTrabalho(){
   const textoLimpo = html.replace(/<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ");
   const pagEst = Math.max(1, Math.round(textoLimpo.split(/\s+/).filter(Boolean).length / (ehAPA ? 230 : 380)));
   ultimoTrabalhoHtml = html;
-  document.getElementById("twPreview").srcdoc = html;
-  document.getElementById("twBaixar").disabled = false;
-  document.getElementById("twImprimir").disabled = false;
+  const destravado = trabalhoDesbloqueado();
+  document.getElementById("twPreview").srcdoc = destravado ? html : previaBloqueada(html);
+  document.getElementById("twBaixar").disabled = !destravado;
+  document.getElementById("twImprimir").disabled = !destravado;
   document.getElementById("twStatus").textContent =
     "Trabalho gerado (" + (ehAPA ? "APA" : "ABNT") + ") - estimativa: ~" + pagEst + " páginas" +
     (intervaloPag ? " (intervalo pretendido: " + intervaloPag + ")" : "") +
-    " (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. Reveja a pré-visualização, descarregue o Word e desenvolva cada secção com o seu conteúdo.";
+    " (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. " +
+    (destravado ? "Descarrega liberada para esta referência." : "Pré-visualização parcial: pague e introduza o código de acesso para ler e descarregar o trabalho completo.");
 }
 
 document.getElementById("twGerar").addEventListener("click", gerarTrabalho);
@@ -652,6 +748,12 @@ document.getElementById("twBaixar").addEventListener("click", async ()=>{
   const a = document.createElement("a");
   a.href = url; a.download = nomeFicheiro; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url), 2000);
+  if (trabalhoDesbloqueado()) {
+    localStorage.removeItem("acadmz_desbloqueio");
+    document.getElementById("twBaixar").disabled = true;
+    document.getElementById("twImprimir").disabled = true;
+    if (ultimoTrabalhoHtml) document.getElementById("twPreview").srcdoc = previaBloqueada(ultimoTrabalhoHtml);
+  }
   statusEl.textContent = nomeFicheiro.endsWith(".docx")
     ? "Trabalho descarregado em DOCX real do Word (secções com rodapé: capa sem número, romana nos pré/pós-textuais e árabe a partir da Introdução)."
     : "Não foi possível gerar o DOCX; descarregado Word (.doc) como reserva.";
