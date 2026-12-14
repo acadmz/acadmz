@@ -161,9 +161,6 @@
       <a href="#como">Como funciona</a>
       <a href="#videos">Vídeos</a>
       <a href="#amostras">Amostras</a>
-      <a href="#gerador">Gerador de capa</a>
-      <a href="#citacoes">Citações grátis</a>
-      <a href="#verificador">Verificador APA/ABNT</a>
       <a href="#faq">Perguntas</a>
     </nav>
     <button class="btn-carrinho" id="btnIrCarrinho" type="button">Carrinho <b id="nCarrinho">0</b></button>
@@ -173,14 +170,12 @@
 <div class="hero">
   <div class="wrap">
     <h1>Monografia e trabalhos académicos <span>formatados APA &amp; ABNT</span>, prontos a entregar.</h1>
-    <p>Modelos completos em Word, formatação e revisão do seu próprio texto, com entrega por WhatsApp. Escolha, pague por M-Pesa/e-Mola e receba hoje mesmo.</p>
+    <p>Escreva o tema, o problema e os objetivos - o sistema monta o trabalho completo formatado em APA ou ABNT.</p>
     <div class="acoes">
       <a class="btn btn-gold" href="#gerador-trabalho">Gerar meu trabalho</a>
       <a class="btn btn-line" href="#produtos">Ver produtos</a>
     </div>
     <div class="hero-stats">
-      <div><b>Word editável</b><span>modelos completos APA/ABNT</span></div>
-      <div><b>APA &amp; ABNT</b><span>normas atualizadas</span></div>
       <div><b>Entrega hoje</b><span>por WhatsApp/e-mail</span></div>
       <div><b>M-Pesa · e-Mola</b><span>pagamento no WhatsApp</span></div>
     </div>
@@ -234,6 +229,8 @@
       <input class="campo" id="twObjetivo" type="text" placeholder="Ex.: Analisar a qualidade dos serviços de saúde materno-infantil no distrito de Marrupa">
       <label class="campo" for="twObjetivos">Objetivos específicos (um por linha)</label>
       <textarea class="campo" id="twObjetivos" rows="3" placeholder="Caracterizar as participantes&#10;Avaliar a satisfação das utentes&#10;Propor recomendações de melhoria"></textarea>
+      <details style="margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#f8fafc">
+        <summary style="font-weight:700;color:var(--navy);cursor:pointer">Campos avançados - justificativa, tópicos, metodologia, resultados e fontes</summary>
       <label class="campo" for="twJustificativa">Justificativa / relevância</label>
       <textarea class="campo" id="twJustificativa" rows="3" placeholder="Porque este tema é importante e para quem..."></textarea>
       <label class="campo" for="twTopicos">Tópicos dos capítulos de revisão (um por linha)</label>
@@ -253,6 +250,7 @@
       <textarea class="campo" id="twConclusao" rows="3" placeholder="As suas conclusões e recomendações. Se deixar vazio, fica um marcador por objetivo."></textarea>
       <label class="campo" for="twFontes">Fontes / referências que já tem (uma referência completa por linha)</label>
       <textarea class="campo" id="twFontes" rows="3" placeholder="Ex.: Gil, A. C. (2008). Métodos e técnicas de pesquisa social (6a ed.). Atlas."></textarea>
+      </details>
       <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px"><input type="checkbox" id="twNumerar" checked> Numerar capítulos e subsecções (1., 2.1, 2.2...)</label>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
         <button class="btn btn-gold" id="twExemplo" type="button" style="background:var(--navy);color:#fff">Preencher exemplo</button>
@@ -345,50 +343,6 @@
   </div>
 </section>
 
-<section id="gerador" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="titulo">Gerador de capa e folha de rosto</h2>
-    <p class="sub">Preencha <b>discente (autor), docente/orientador</b> e os restantes campos importantes - instituição, curso, título, local e ano. A folha A4 atualiza em tempo real, em formato APA ou ABNT, pronta para imprimir/guardar em PDF.</p>
-    <div class="caixa no-print">
-      <div class="modos" id="modosCapa">
-        <button class="modo-btn ativo" type="button" data-modo="apa">APA - Folha de título</button>
-        <button class="modo-btn" type="button" data-modo="capa">ABNT - Capa</button>
-        <button class="modo-btn" type="button" data-modo="folha">ABNT - Folha de rosto</button>
-      </div>
-      <div class="form-grelha">
-        <div><label class="campo" for="gInstituicao">Instituição de ensino</label><input class="campo" id="gInstituicao" type="text" placeholder="Nome da universidade / instituto"></div>
-        <div><label class="campo" for="gCurso">Curso / departamento</label><input class="campo" id="gCurso" type="text" placeholder="Ex.: Licenciatura em Enfermagem"></div>
-        <div><label class="campo" for="gDiscente">Discente (autor) *</label><input class="campo" id="gDiscente" type="text" placeholder="Nome completo do autor"></div>
-        <div><label class="campo" for="gDocente">Docente / Orientador *</label><input class="campo" id="gDocente" type="text" placeholder="Ex.: Prof. Dr. Nome do Docente"></div>
-        <div><label class="campo" for="gCoorientador">Coorientador (opcional)</label><input class="campo" id="gCoorientador" type="text" placeholder="Nome do coorientador"></div>
-        <div><label class="campo" for="gDisciplina">Disciplina (opcional)</label><input class="campo" id="gDisciplina" type="text" placeholder="Para trabalhos de disciplina"></div>
-        <div><label class="campo" for="gTitulo">Título do trabalho *</label><input class="campo" id="gTitulo" type="text" placeholder="Título principal"></div>
-        <div><label class="campo" for="gSubtitulo">Subtítulo (opcional)</label><input class="campo" id="gSubtitulo" type="text" placeholder="Subtítulo, se houver"></div>
-        <div><label class="campo" for="gLocal">Local (cidade)</label><input class="campo" id="gLocal" type="text" placeholder="Ex.: Lichinga"></div>
-        <div style="display:grid;grid-template-columns:1fr 110px;gap:10px">
-          <div><label class="campo" for="gMes">Mês (APA)</label><input class="campo" id="gMes" type="text" placeholder="Ex.: Dezembro"></div>
-          <div><label class="campo" for="gAno">Ano</label><input class="campo" id="gAno" type="text" placeholder="2026" maxlength="4"></div>
-        </div>
-      </div>
-      <label class="campo" for="gNaturezaPreset">Natureza do trabalho (para a folha de rosto ABNT)</label>
-      <select class="campo" id="gNaturezaPreset">
-        <option value="tcc">Trabalho de Conclusão de Curso (TCC)</option>
-        <option value="monografia">Monografia</option>
-        <option value="estagio">Relatório de estágio</option>
-        <option value="disciplina">Trabalho de disciplina</option>
-      </select>
-      <label class="campo" for="gNatureza">Texto da natureza (editável)</label>
-      <textarea class="campo" id="gNatureza" rows="3">Trabalho apresentado como requisito parcial para obtenção do grau de Licenciatura.</textarea>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-        <button class="btn btn-gold" id="btnExemplo" type="button" style="background:var(--navy);color:#fff">Preencher exemplo</button>
-        <button class="btn btn-gold" id="btnImprimir" type="button">Imprimir / guardar PDF</button>
-      </div>
-    </div>
-    <div class="folha-wrap"><div id="folhaCapa" class="folha"></div></div>
-    <p class="vazio" style="text-align:center">Margens ABNT: superior/esquerda 3 cm, inferior/direita 2 cm · Fonte Times 12 · APA: título centrado na metade superior, número de página no canto superior direito.</p>
-  </div>
-</section>
-
 <section id="carrinho" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo">O seu pedido</h2>
@@ -432,6 +386,67 @@
         <button class="btn btn-whats" id="btnWhats" type="button" disabled>Enviar pedido pelo WhatsApp</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titulo">Perguntas frequentes</h2>
+    <p class="sub">Dúvidas comuns antes de comprar.</p>
+    <details><summary>Os modelos funcionam em que programas?</summary><p>Os ficheiros são Word (.docx) editáveis no Microsoft Word, Google Docs e LibreOffice. Incluem capa, folha de rosto, sumário automático, citações e referências já formatadas.</p></details>
+    <details><summary>Quanto tempo demora a entrega?</summary><p>Modelos e guias: logo após a confirmação do pagamento. Serviços de formatação/revisão: normalmente em 24–72 horas, conforme a extensão e o prazo combinado.</p></details>
+    <details><summary>Posso pedir alterações depois?</summary><p>Sim. Pequenos ajustes de formatação estão incluídos. Alterações de conteúdo extensas (novos capítulos, reescrita) são cotadas à parte, com orçamento prévio.</p></details>
+    <details><summary>Como pago?</summary><p>M-Pesa, e-Mola ou transferência bancária. PayPal em breve, para clientes fora de Moçambique. Enviamos os dados no WhatsApp depois do pedido. Para serviços, pedimos 50% de sinal.</p></details>
+    <details><summary>Vocês escrevem a monografia por mim?</summary><p>Não. Trabalhamos com o seu conteúdo: formatação, revisão, gestão de referências, estruturação e orientação. O trabalho académico deve ser da sua autoria - isto protege-o em caso de verificação pela instituição.</p></details>
+    <div class="aviso" style="margin-top:18px">
+      <b>Compromisso académico:</b> vendemos modelos, ferramentas e serviços de formatação/revisão/orientação sobre o trabalho do próprio cliente. Não produzimos trabalhos para serem apresentados como autoria de outra pessoa.
+    </div>
+  </div>
+</section>
+
+<div class="wrap" style="padding-top:4px"><h2 class="titulo">Ferramentas grátis</h2><p class="sub">Gerador de capa, gerador de citações e verificador rápido APA/ABNT.</p></div>
+
+<section id="gerador" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="titulo">Gerador de capa e folha de rosto</h2>
+    <p class="sub">Preencha <b>discente (autor), docente/orientador</b> e os restantes campos importantes - instituição, curso, título, local e ano. A folha A4 atualiza em tempo real, em formato APA ou ABNT, pronta para imprimir/guardar em PDF.</p>
+    <div class="caixa no-print">
+      <div class="modos" id="modosCapa">
+        <button class="modo-btn ativo" type="button" data-modo="apa">APA - Folha de título</button>
+        <button class="modo-btn" type="button" data-modo="capa">ABNT - Capa</button>
+        <button class="modo-btn" type="button" data-modo="folha">ABNT - Folha de rosto</button>
+      </div>
+      <div class="form-grelha">
+        <div><label class="campo" for="gInstituicao">Instituição de ensino</label><input class="campo" id="gInstituicao" type="text" placeholder="Nome da universidade / instituto"></div>
+        <div><label class="campo" for="gCurso">Curso / departamento</label><input class="campo" id="gCurso" type="text" placeholder="Ex.: Licenciatura em Enfermagem"></div>
+        <div><label class="campo" for="gDiscente">Discente (autor) *</label><input class="campo" id="gDiscente" type="text" placeholder="Nome completo do autor"></div>
+        <div><label class="campo" for="gDocente">Docente / Orientador *</label><input class="campo" id="gDocente" type="text" placeholder="Ex.: Prof. Dr. Nome do Docente"></div>
+        <div><label class="campo" for="gCoorientador">Coorientador (opcional)</label><input class="campo" id="gCoorientador" type="text" placeholder="Nome do coorientador"></div>
+        <div><label class="campo" for="gDisciplina">Disciplina (opcional)</label><input class="campo" id="gDisciplina" type="text" placeholder="Para trabalhos de disciplina"></div>
+        <div><label class="campo" for="gTitulo">Título do trabalho *</label><input class="campo" id="gTitulo" type="text" placeholder="Título principal"></div>
+        <div><label class="campo" for="gSubtitulo">Subtítulo (opcional)</label><input class="campo" id="gSubtitulo" type="text" placeholder="Subtítulo, se houver"></div>
+        <div><label class="campo" for="gLocal">Local (cidade)</label><input class="campo" id="gLocal" type="text" placeholder="Ex.: Lichinga"></div>
+        <div style="display:grid;grid-template-columns:1fr 110px;gap:10px">
+          <div><label class="campo" for="gMes">Mês (APA)</label><input class="campo" id="gMes" type="text" placeholder="Ex.: Dezembro"></div>
+          <div><label class="campo" for="gAno">Ano</label><input class="campo" id="gAno" type="text" placeholder="2026" maxlength="4"></div>
+        </div>
+      </div>
+      <label class="campo" for="gNaturezaPreset">Natureza do trabalho (para a folha de rosto ABNT)</label>
+      <select class="campo" id="gNaturezaPreset">
+        <option value="tcc">Trabalho de Conclusão de Curso (TCC)</option>
+        <option value="monografia">Monografia</option>
+        <option value="estagio">Relatório de estágio</option>
+        <option value="disciplina">Trabalho de disciplina</option>
+      </select>
+      <label class="campo" for="gNatureza">Texto da natureza (editável)</label>
+      <textarea class="campo" id="gNatureza" rows="3">Trabalho apresentado como requisito parcial para obtenção do grau de Licenciatura.</textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn btn-gold" id="btnExemplo" type="button" style="background:var(--navy);color:#fff">Preencher exemplo</button>
+        <button class="btn btn-gold" id="btnImprimir" type="button">Imprimir / guardar PDF</button>
+      </div>
+    </div>
+    <div class="folha-wrap"><div id="folhaCapa" class="folha"></div></div>
+    <p class="vazio" style="text-align:center">Margens ABNT: superior/esquerda 3 cm, inferior/direita 2 cm · Fonte Times 12 · APA: título centrado na metade superior, número de página no canto superior direito.</p>
   </div>
 </section>
 
@@ -483,21 +498,6 @@
       <div class="barra-progresso"><div id="barraProg"></div></div>
       <div id="progTexto" style="font-weight:700;color:var(--navy);margin-bottom:8px">0% concluído</div>
       <div class="checklist" id="checklist"></div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="titulo">Perguntas frequentes</h2>
-    <p class="sub">Dúvidas comuns antes de comprar.</p>
-    <details><summary>Os modelos funcionam em que programas?</summary><p>Os ficheiros são Word (.docx) editáveis no Microsoft Word, Google Docs e LibreOffice. Incluem capa, folha de rosto, sumário automático, citações e referências já formatadas.</p></details>
-    <details><summary>Quanto tempo demora a entrega?</summary><p>Modelos e guias: logo após a confirmação do pagamento. Serviços de formatação/revisão: normalmente em 24–72 horas, conforme a extensão e o prazo combinado.</p></details>
-    <details><summary>Posso pedir alterações depois?</summary><p>Sim. Pequenos ajustes de formatação estão incluídos. Alterações de conteúdo extensas (novos capítulos, reescrita) são cotadas à parte, com orçamento prévio.</p></details>
-    <details><summary>Como pago?</summary><p>M-Pesa, e-Mola ou transferência bancária. PayPal em breve, para clientes fora de Moçambique. Enviamos os dados no WhatsApp depois do pedido. Para serviços, pedimos 50% de sinal.</p></details>
-    <details><summary>Vocês escrevem a monografia por mim?</summary><p>Não. Trabalhamos com o seu conteúdo: formatação, revisão, gestão de referências, estruturação e orientação. O trabalho académico deve ser da sua autoria - isto protege-o em caso de verificação pela instituição.</p></details>
-    <div class="aviso" style="margin-top:18px">
-      <b>Compromisso académico:</b> vendemos modelos, ferramentas e serviços de formatação/revisão/orientação sobre o trabalho do próprio cliente. Não produzimos trabalhos para serem apresentados como autoria de outra pessoa.
     </div>
   </div>
 </section>
@@ -597,7 +597,6 @@ function desenharProdutos(){
       '<h3>'+p.nome+'</h3>'+
       '<div class="estrela">'+ "★".repeat(p.estrela) + "☆".repeat(5-p.estrela) + '</div>'+
       '<p class="desc">'+p.desc+'</p>'+
-      '<ul>'+p.itens.map(i=>"<li>"+i+"</li>").join("")+'</ul>'+
       '<div class="rodape"><span class="preco">'+fmt(p.preco)+'</span>'+
       '<span class="preco-antigo">'+fmt(p.antigo)+'</span>'+
       '<span class="badge">-' + Math.round((1 - p.preco / p.antigo) * 100) + '%</span>'+
