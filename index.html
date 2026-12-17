@@ -200,17 +200,17 @@
           <p class="vazio" style="padding-top:2px">Escreva o problema e os objetivos já neste idioma.</p></div>
         <div><label class="campo" for="twTipo">Tipo de trabalho</label>
           <select class="campo" id="twTipo">
-            <option>Monografia</option><option>Trabalho de Conclusão de Curso (TCC)</option>
-            <option>Relatório de Estágio</option><option>Trabalho de Disciplina</option><option>Artigo Académico</option>
+            <option value="Monografia">Monografia</option><option value="Trabalho de Conclusão de Curso (TCC)">Trabalho de Conclusão de Curso (TCC)</option>
+            <option value="Relatório de Estágio">Relatório de Estágio</option><option value="Trabalho de Disciplina">Trabalho de Disciplina</option><option value="Artigo Académico">Artigo Académico</option>
           </select></div>
         <div><label class="campo" for="twIntervalo">Intervalo de páginas pretendido (máx. 150)</label>
           <select class="campo" id="twIntervalo">
             <option value="">Ainda não sei</option>
-            <option>1–20 páginas</option>
-            <option>21–50 páginas</option>
-            <option>51–80 páginas</option>
-            <option selected>81–100 páginas</option>
-            <option>101–150 páginas</option>
+            <option value="1–20 páginas">1–20 páginas</option>
+            <option value="21–50 páginas">21–50 páginas</option>
+            <option value="51–80 páginas">51–80 páginas</option>
+            <option value="81–100 páginas" selected>81–100 páginas</option>
+            <option value="101–150 páginas">101–150 páginas</option>
           </select></div>
         <div><label class="campo" for="twComplexo">Complexidade</label>
           <select class="campo" id="twComplexo">
@@ -245,7 +245,7 @@
       <textarea class="campo" id="twTopicos" rows="3" placeholder="Conceito de qualidade em saúde&#10;Atenção pré-natal e indicadores&#10;Determinantes de acesso aos serviços"></textarea>
       <div class="form-grelha">
         <div><label class="campo" for="twAbordagem">Abordagem</label>
-          <select class="campo" id="twAbordagem"><option>Quantitativa</option><option>Qualitativa</option><option>Mista (quantitativa e qualitativa)</option></select></div>
+          <select class="campo" id="twAbordagem"><option value="Quantitativa">Quantitativa</option><option value="Qualitativa">Qualitativa</option><option value="Mista (quantitativa e qualitativa)">Mista (quantitativa e qualitativa)</option></select></div>
         <div><label class="campo" for="twDesenho">Tipo / desenho do estudo</label><input class="campo" id="twDesenho" type="text" placeholder="Ex.: Descritivo e exploratório, transversal"></div>
         <div><label class="campo" for="twPopulacao">População e amostra</label><input class="campo" id="twPopulacao" type="text" placeholder="Ex.: 120 gestantes e puérperas atendidas em 2026"></div>
         <div><label class="campo" for="twInstrumentos">Instrumentos de recolha</label><input class="campo" id="twInstrumentos" type="text" placeholder="Ex.: questionário estruturado e entrevistas"></div>
@@ -274,7 +274,7 @@
         <p style="margin:0 0 10px;font-size:15px">Valor estimado: <b id="pgValor" style="color:var(--navy)">MT 0</b> <span class="vazio" id="pgResumo"></span></p>
         <label class="campo" for="pgMetodo">Método de pagamento</label>
         <select class="campo" id="pgMetodo" style="max-width:320px">
-          <option>M-Pesa</option><option>e-Mola</option><option disabled>PayPal (em breve)</option>
+          <option value="M-Pesa">M-Pesa</option><option value="e-Mola">e-Mola</option><option value="PayPal (em breve)" disabled>PayPal (em breve)</option>
         </select>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
           <button class="btn btn-gold" id="pgRegistar" type="button">Registar pedido e falar no WhatsApp</button>
@@ -340,6 +340,9 @@ let ultimoTrabalhoHtml = "";
 
 /* Pagamento e desbloqueio (codigos de uso unico; hashes SHA-256) */
 const CODIGOS_HASHES = ['6d5064a058d52be1a10fc64bf14b7cac4316e7ee15a06f14897d89ac1a6afe06', '09cdb5987f740033ee36ae79d87ca0a6f8c6e02227d2086c915f5ebe016fbda9', 'b0612801b7a85a80f9785d668a9f5f21f863b14ec261ccf605e00e0adcf51bb7', 'b3159be87ade21083bdc2076638613f324d6a50591469b7aba11b175b7ba8600', '89431569f47143f17fafda512a55f6f5745ea7eb70b41e5c2e35acc73c786cdb', '71b970dd973006bd627b4c6e68505e6f517c23f7094da20094aa0d68fbacb4b2', 'beb2be5340e94de98df049330a1c83aa0e7ecd68e0faca5e199ef7269539f3df', 'b6d05b54fecdb02daf0133a881c8049e998581fd5b647bc49038cf2337c4036b', '4241fae7b61516895dfeba8e1f6f4bec1680c01885514a9ee8b8de1cddaca857', '3c50097074b536fce0953f89a8b204b3c82dcf61d6bf535cf29f7a16f390eb48', 'bd4a20711436c552d1d7f4ef3e4ac8c27fd92d0c24d3284cde495c532246fba5', '6a8ac9a7523d303a75bf8f3add72ef54032d5feba3033fe5c5342770577864d7', 'fbf0435337e8b379adec0eb099bad69d25eb812f3d556129dda4b614257af95a', 'e01fb9cb86ce4f9a8b173f5c36bf22f04a353e3c97810531c32db84bfd5ab28b', '7bad7c38d49feaf32384c7627f4df71975b62769802cbc22884dbdd21cfa9c78', '1ad6fa9723d6dcc13aec8b0264466f7d0f10dcf0e2ddce5e5045f0055f40e76b', '9b8c1804f9b41d7fd9e9967022148a3e1a493553d6865211cd42e00dc6079ef9', '1d913b02fea17ebeadb5c8e8409ae9de36a69471b0ba7ca9249dc1ab75a6d5a1', 'a372f5493f493bff2716085c1142985afe22c42fed283fdd583084f547d6b08d', 'f79c42247fa3f3dab976381170b943b64a4ee382f1425e3cf04c18377240b2b6', 'feed2d7fe38a570710bb43d4425854218a1b3dc9e815af7a91b126aff238a171', 'a8b5b2d34ed676023d324c6d6e685d17855c6be7d537fcc1398327b40393446e', 'e5fbb9bd3f0f701738b453592bfc6424b4eba84a270c5b11e68b9694df234390', '3aa0f4f6e21d78e39ec75782375c9da1c6c10415a72be91909847506a99a95be', '65828a34fed6e258cbd29998a8152393f45e242d6502d0764df0f8a723f56f5b', '46b050c263bc28942ea1e4b1b54bf44b042b92fac990e58d4d5d8a7d5fa9cdda', 'd97cf51797aa5ddfb261d3a6a330f1e09c56703e94b801bdce0b63707031cec1', '3e719c5ac576bbae391ddc84f19b1136256415ca50f6d846bc85c61ea45321f0', '129fa68b28ef2acf6acec699dc1611d3e15c6e3fedeb3253285650228426c2b6', 'a652541912ea9f27919b8996fa55b2dd41f80190b6f8c0e30b64de4ba6188418'];
+/* Idioma da interface (definido cedo: atualizarPreco usa tSite no arranque) */
+let idiomaSiteAtual = "pt";
+function tSite(pt, en, fr){ return idiomaSiteAtual === "en" ? en : (idiomaSiteAtual === "fr" ? fr : pt); }
 const fmtMT = v => "MT " + Number(v).toLocaleString("pt-PT");
 function valorTrabalho(){
   const base = {"1–20 páginas":600,"21–50 páginas":1000,"51–80 páginas":1800,"81–100 páginas":2800,"101–150 páginas":4200}[twVal("twIntervalo")] || 1000;
@@ -351,7 +354,7 @@ function atualizarPreco(){
   const res = document.getElementById("pgResumo");
   if (!el) return;
   el.textContent = fmtMT(valorTrabalho());
-  if (res) res.textContent = "(" + (twVal("twIntervalo") || "intervalo por definir") + (twVal("twComplexo") === "complexo" ? ", trabalho complexo" : "") + ")";
+  if (res) res.textContent = "(" + (twVal("twIntervalo") ? textoDoValor("twIntervalo", twVal("twIntervalo")) : tSite("intervalo por definir","range to define","plage à définir")) + (twVal("twComplexo") === "complexo" ? ", " + tSite("trabalho complexo","extended work (complex)","travail complexe (développé)") : "") + ")";
 }
 function pedidoGuardado(){
   try { return JSON.parse(localStorage.getItem("acadmz_pedido") || "null"); } catch(e) { return null; }
@@ -378,7 +381,7 @@ document.getElementById("twComplexo")?.addEventListener("change", atualizarPreco
 document.getElementById("pgRegistar")?.addEventListener("click", ()=>{
   const pgStatus = document.getElementById("pgStatus");
   if (!ultimoTrabalhoHtml) { pgStatus.textContent = tSite("Primeiro clique em “Gerar trabalho completo” para ver a pré-visualização.", "First click “Generate complete work” to see the preview.", "Cliquez d'abord sur « Générer le travail complet » pour voir l'aperçu."); return; }
-  const metodo = twVal("pgMetodo") || "M-Pesa";
+  const metodo = textoDoValor("pgMetodo", twVal("pgMetodo") || "M-Pesa");
   const arr = new Uint32Array(3);
   crypto.getRandomValues(arr);
   const ref = "ACAD-" + Array.from(arr).map(n => String(n % 1000).padStart(3, "0")).join("");
@@ -414,7 +417,7 @@ atualizarPreco();
 
 function gerarTrabalho(){
   const norma = twVal("twNorma") || "apa";
-  const tipo = twVal("twTipo") || "Monografia";
+  const tipo = textoDoValor("twTipo", twVal("twTipo") || "Monografia");
   const titulo = twVal("twTitulo") || "[Título do Trabalho]";
   const subtitulo = twVal("twSubtitulo");
   const autor = twVal("twAutor") || "[Nome do Discente (Autor)]";
@@ -430,7 +433,7 @@ function gerarTrabalho(){
   const objetivos = twLines("twObjetivos");
   const justificativa = twVal("twJustificativa");
   const topicos = twLines("twTopicos").length ? twLines("twTopicos") : ["Conceito e enquadramento do tema", "Estado da arte e autores principais", "Discussão crítica da literatura"];
-  const abordagem = twVal("twAbordagem");
+  const abordagem = textoDoValor("twAbordagem", twVal("twAbordagem"));
   const desenho = twVal("twDesenho");
   const populacao = twVal("twPopulacao");
   const instrumentos = twVal("twInstrumentos");
@@ -717,8 +720,8 @@ function gerarTrabalho(){
   document.getElementById("twBaixar").disabled = !destravado;
   document.getElementById("twImprimir").disabled = !destravado;
   document.getElementById("twStatus").textContent =
-    tSite("Trabalho gerado", "Generated work", "Travail généré") + " (" + (ehAPA ? "APA" : "ABNT") + ", idioma " + idioma.toUpperCase() + ")" + tSite(" - estimativa: ~", " - estimate: ~", " - estimation : ~") + pagEst + tSite(" páginas", " pages", " pages") +
-    (intervaloPag ? tSite(" (intervalo pretendido: ", " (target range: ", " (intervalle visé : ") + intervaloPag + ")" : "") +
+    tSite("Trabalho gerado", "Generated work", "Travail généré") + " (" + (ehAPA ? "APA" : "ABNT") + ", " + tSite("idioma ", "language ", "langue ") + idioma.toUpperCase() + ")" + tSite(" - estimativa: ~", " - estimate: ~", " - estimation : ~") + pagEst + tSite(" páginas", " pages", " pages") +
+    (intervaloPag ? tSite(" (intervalo pretendido: ", " (target range: ", " (intervalle visé : ") + textoDoValor("twIntervalo", intervaloPag) + ")" : "") +
     tSite(" (máximo: 150) - numeração no rodapé da página: capa sem número, pré-textuais em romana, Introdução = página 1 em árabe e pós-textuais em romana. ", " (maximum: 150) - footer pagination: cover with no number, pre-textual pages in Roman, Introduction = page 1 in Arabic and post-textual pages in Roman. ", " (maximum : 150) - pagination en pied de page : couverture sans numéro, éléments pré-textuels en romain, Introduction = page 1 en arabe et éléments post-textuels en romain. ") +
     (destravado ? tSite("Descarrega liberada para esta referência.", "Download unlocked for this reference.", "Téléchargement débloqué pour cette référence.") : tSite("Pré-visualização parcial: pague e introduza o código de acesso para ler e descarregar o trabalho completo.", "Partial preview: pay and enter the access code to read and download the complete work.", "Aperçu partiel : payez et saisissez le code d'accès pour lire et télécharger le travail complet."));
 }
@@ -870,9 +873,7 @@ document.getElementById("twExemplo").addEventListener("click", ()=>{
   gerarTrabalho();
 });
 
-/* Idioma da interface do site (PT/EN/FR) */
-let idiomaSiteAtual = "pt";
-const tSite = (pt, en, fr) => idiomaSiteAtual === "en" ? en : (idiomaSiteAtual === "fr" ? fr : pt);
+/* Idioma da interface do site (PT/EN/FR) - idiomaSiteAtual e tSite definidos no topo do script */
 const TITULO_ORIGINAL = document.title;
 const TEXTOS_UI = {
   en: {
@@ -887,6 +888,12 @@ const TEXTOS_UI = {
     "Norma de citações e referências":"Citation and reference standard","Idioma do trabalho":"Work language",
     "Escreva o problema e os objetivos já neste idioma.":"Write the problem and objectives already in this language.",
     "Tipo de trabalho":"Type of work","Intervalo de páginas pretendido (máx. 150)":"Target page range (max. 150)","Complexidade":"Complexity",
+    "APA (7.ª edição)":"APA (7th edition)","ABNT":"ABNT",
+    "Monografia":"Monograph","Trabalho de Conclusão de Curso (TCC)":"Thesis (Bachelor's degree)","Relatório de Estágio":"Internship report","Trabalho de Disciplina":"Course paper","Artigo Académico":"Academic article",
+    "Ainda não sei":"Not yet chosen","1–20 páginas":"1-20 pages","21–50 páginas":"21-50 pages","51–80 páginas":"51-80 pages","81–100 páginas":"81-100 pages","101–150 páginas":"101-150 pages",
+    "Normal":"Standard","Trabalho complexo (expandido)":"Extended work (expanded)",
+    "Quantitativa":"Quantitative","Qualitativa":"Qualitative","Mista (quantitativa e qualitativa)":"Mixed (quantitative and qualitative)",
+    "M-Pesa":"M-Pesa","e-Mola":"e-Mola","PayPal (em breve)":"PayPal (coming soon)",
     "Instituição":"Institution","Faculdade / Escola":"Faculty / School","Curso":"Course","Discente (autor)":"Student (author)",
     "Docente / Orientador":"Instructor / Supervisor","Coorientador (opcional)":"Co-supervisor (optional)","Tema / Título *":"Theme / Title *","Subtítulo (opcional)":"Subtitle (optional)",
     "Local (cidade)":"Place (city)","Mês":"Month","Ano":"Year",
@@ -938,6 +945,12 @@ const TEXTOS_UI = {
     "Norma de citações e referências":"Norme de citations et références","Idioma do trabalho":"Langue du travail",
     "Escreva o problema e os objetivos já neste idioma.":"Rédigez le problème et les objectifs déjà dans cette langue.",
     "Tipo de trabalho":"Type de travail","Intervalo de páginas pretendido (máx. 150)":"Intervalle de pages souhaité (max. 150)","Complexidade":"Complexité",
+    "APA (7.ª edição)":"APA (7e édition)","ABNT":"ABNT",
+    "Monografia":"Monographie","Trabalho de Conclusão de Curso (TCC)":"Travail de conclusion de cycle (TCC)","Relatório de Estágio":"Rapport de stage","Trabalho de Disciplina":"Travail de discipline","Artigo Académico":"Article académique",
+    "Ainda não sei":"Pas encore choisi","1–20 páginas":"1–20 pages","21–50 páginas":"21–50 pages","51–80 páginas":"51–80 pages","81–100 páginas":"81–100 pages","101–150 páginas":"101–150 pages",
+    "Normal":"Standard","Trabalho complexo (expandido)":"Travail complet (développé)",
+    "Quantitativa":"Quantitative","Qualitativa":"Qualitative","Mista (quantitativa e qualitativa)":"Mixte (quantitatif et qualitatif)",
+    "M-Pesa":"M-Pesa","e-Mola":"e-Mola","PayPal (em breve)":"PayPal (bientôt)",
     "Instituição":"Institution","Faculdade / Escola":"Faculté / École","Curso":"Cours","Discente (autor)":"Étudiant (auteur)",
     "Docente / Orientador":"Enseignant / Directeur","Coorientador (opcional)":"Co-directeur (optionnel)","Tema / Título *":"Thème / Titre *","Subtítulo (opcional)":"Sous-titre (optionnel)",
     "Local (cidade)":"Lieu (ville)","Mês":"Mois","Ano":"Année",
@@ -1016,6 +1029,22 @@ const PLACEHOLDERS_UI = {
 };
 const originaisTexto = new WeakMap();
 const originaisPh = new WeakMap();
+const originaisOpcoes = new WeakMap();
+function textoDoValor(id, val){
+  if (val === undefined || val === null) return val;
+  const sel = document.getElementById(id);
+  if (!sel) return val;
+  const o = [...sel.options].find(o => o.value === val);
+  return (o && o.textContent) ? o.textContent : val;
+}
+function traduzirOpcoes(){
+  document.querySelectorAll("option").forEach(o=>{
+    if (!originaisOpcoes.has(o)) originaisOpcoes.set(o, o.textContent);
+    const orig = originaisOpcoes.get(o);
+    const t = idiomaSiteAtual === "pt" ? orig : (TEXTOS_UI[idiomaSiteAtual]?.[orig] || orig);
+    o.textContent = t;
+  });
+}
 function aplicarIdioma(lang){
   idiomaSiteAtual = ["pt","en","fr"].includes(lang) ? lang : "pt";
   try { localStorage.setItem("acadmz_idioma_site", idiomaSiteAtual); } catch(e) {}
@@ -1046,6 +1075,8 @@ function aplicarIdioma(lang){
     const orig = originaisPh.get(el);
     el.setAttribute("placeholder", idiomaSiteAtual === "pt" ? orig : (PLACEHOLDERS_UI[idiomaSiteAtual]?.[orig] || orig));
   });
+  traduzirOpcoes();
+  try { atualizarPreco(); } catch(e) {}
 }
 document.getElementById("idiomaSite")?.addEventListener("change", e=>{
   aplicarIdioma(e.target.value);
