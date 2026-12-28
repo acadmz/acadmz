@@ -87,6 +87,14 @@
   .tabela-precos th,.tabela-precos td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
   .tabela-precos th{background:var(--navy);color:#fff}
   .tabela-precos td:last-child,.tabela-precos th:last-child{text-align:right}
+  .abas-precos{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+  .aba-preco{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer}
+  .aba-preco.ativa{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .linha-passos{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.6}
+  .linha-passos b{color:var(--navy)}
+  .linha-passos .sep{color:var(--gold2);margin:0 6px}
+  .passos-formatacao{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mut);margin:0 0 4px}
+  .passos-formatacao b{color:var(--navy)}
   .ferramentas-grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
   .ferramenta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
   .ferramenta h3{margin:0 0 8px;color:var(--navy)}
@@ -119,7 +127,6 @@
   footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
   footer b{color:#fff}
   .escondido{display:none}
-  .whats-flutuante{position:fixed;right:16px;bottom:16px;z-index:40;background:#22b358;color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:999px;padding:13px 18px;box-shadow:0 8px 22px #00000040}
   .video-destaque{max-width:400px;margin:0 auto 22px;text-align:center}
   .videos-grelha{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:920px;margin:0 auto}
   .video-card{text-align:center}
@@ -174,10 +181,8 @@
     <a class="logo" href="#">Acad<span>MZ</span></a>
     <nav class="menu">
       <a href="#gerador-trabalho">Gerar trabalho</a>
-      <a href="#como">Como funciona</a>
       <a href="#planos">Planos</a>
-      <a href="#formatacao">Formatação</a>
-      <a href="#ferramentas">Ferramentas</a>
+      <a href="#planos" data-tab="formatacao">Formatação</a>
       <a href="#faq">Perguntas</a>
     </nav>
     <a class="btn-carrinho" style="background:#22b358;color:#fff;text-decoration:none" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Preciso%20de%20ajuda%20com%20o%20gerador%20de%20trabalhos." target="_blank" rel="noopener">WhatsApp</a>
@@ -193,7 +198,7 @@
     <p>Escreva o tema, o problema e os objetivos - o sistema monta o trabalho completo formatado em APA ou ABNT.</p>
     <div class="acoes">
       <a class="btn btn-gold" href="#gerador-trabalho">Gerar meu trabalho</a>
-      <a class="btn btn-line" href="#como">Como funciona</a>
+      <a class="btn btn-line" href="#planos">Ver preços</a>
     </div>
     <div class="hero-stats">
       <div><b>Geração imediata</b><span>Word pronto a editar</span></div>
@@ -206,6 +211,7 @@
   <div class="wrap">
     <h2 class="titulo">Sistema gerador de trabalho completo</h2>
     <p class="sub">Escreva o tema, problema, objetivos, metodologia e tópicos - o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.</p>
+    <p class="linha-passos"><b>1.</b> Preencha o tema e os tópicos <span class="sep">→</span> <b>2.</b> Veja a pré-visualização grátis <span class="sep">→</span> <b>3.</b> Descarregue o Word com o código de acesso</p>
     <div class="caixa">
       <div class="form-grelha">
         <div><label class="campo" for="twNorma">Norma de citações e referências</label>
@@ -313,116 +319,68 @@
   </div>
 </section>
 
-<section id="como" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="titulo">Como funciona</h2>
-    <p class="sub">Em 3 passos, sem registos complicados.</p>
-    <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Preencha os dados</h3><p>Tema, problema, objetivos, metodologia, tópicos e fontes. Só o essencial fica visível; o resto está em campos avançados.</p></div>
-      <div class="passo"><div class="num">2</div><h3>Gere e descarregue</h3><p>O sistema monta o trabalho completo em APA ou ABNT, com paginação no rodapé. A pré-visualização é gratuita; descarrega o Word (.docx) completo depois de introduzir o código de acesso, no painel de pagamento acima.</p></div>
-      <div class="passo"><div class="num">3</div><h3>Desenvolva e reveja</h3><p>Desenvolva cada secção com as suas leituras e resultados reais, verifique as citações e só depois considere o trabalho final.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="planos" style="padding-top:0">
   <div class="wrap">
     <h2 class="titulo">Planos e preços</h2>
     <p class="sub">Pré-visualização gratuita para todos. Pagas apenas quando quiseres descarregar o trabalho completo em Word - sem contas, sem subscrição.</p>
-    <div class="planos-grelha">
-      <div class="plano">
-        <h3>Pré-visualização</h3>
-        <p class="valor">Grátis</p>
-        <ul>
-          <li>Gerar o trabalho completo com os teus dados</li>
-          <li>Ler a capa, introdução e capítulos iniciais</li>
-          <li>Formato APA ou ABNT, PT/EN/FR</li>
-        </ul>
-        <a class="btn btn-gold" href="#gerador-trabalho">Experimentar grátis</a>
-      </div>
-      <div class="plano destaque">
-        <h3>Trabalho completo - Word (.docx)</h3>
-        <p class="valor">Desde MT 600</p>
-        <ul>
-          <li>Descarregar o Word completo e editável</li>
-          <li>Paginação no rodapé: capa sem número, pré-textuais em romana, texto em árabe</li>
-          <li>Código de acesso de uso único após confirmação do pagamento</li>
-          <li>Pagamento por M-Pesa ou e-Mola</li>
-        </ul>
-        <a class="btn btn-gold" href="#gerador-trabalho">Gerar e desbloquear</a>
-      </div>
-      <div class="plano">
-        <h3>Serviços por WhatsApp</h3>
-        <p class="valor">Sob consulta</p>
-        <ul>
-          <li>Revisão linguística e formatação do teu documento</li>
-          <li>Formatação APA/ABNT de monografias já escritas</li>
-          <li>Preparação de apresentações académicas</li>
-        </ul>
-        <a class="btn" style="border:2px solid var(--navy);color:var(--navy);background:#fff" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20um%20servi%C3%A7o%20acad%C3%A9mico%20por%20WhatsApp." target="_blank" rel="noopener">Pedir orçamento</a>
-        <a href="#formatacao" style="display:inline-block;margin-top:10px;font-size:14px;font-weight:700">Ver preços de formatação</a>
-      </div>
+    <div class="abas-precos" role="tablist" aria-label="Preços">
+      <button class="aba-preco ativa" type="button" id="abaTrabalho" data-painel="painelTrabalho" role="tab" aria-selected="true">Trabalho académico</button>
+      <button class="aba-preco" type="button" id="abaFormatacao" data-painel="painelFormatacao" role="tab" aria-selected="false">Formatação de documento</button>
     </div>
-    <table class="tabela-precos">
-      <thead><tr><th>Intervalo de páginas</th><th>Normal</th><th>Complexo (expandido)</th></tr></thead>
-      <tbody>
-        <tr><td>1-20 páginas</td><td>MT 600</td><td>MT 840</td></tr>
-        <tr><td>21-50 páginas</td><td>MT 1 000</td><td>MT 1 400</td></tr>
-        <tr><td>51-80 páginas</td><td>MT 1 800</td><td>MT 2 520</td></tr>
-        <tr><td>81-100 páginas</td><td>MT 2 800</td><td>MT 3 920</td></tr>
-        <tr><td>101-150 páginas</td><td>MT 4 200</td><td>MT 5 880</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
 
-<section id="formatacao" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="titulo">Formatação do meu documento</h2>
-    <p class="sub">Já escreveste o trabalho? Envia o teu documento em Word e devolvemos formatado em APA ou ABNT, pronto a entregar.</p>
-    <div class="passos">
-      <div class="passo"><div class="num">1</div><h3>Envia o teu documento</h3><p>Manda o ficheiro Word (.docx) e diz-nos a norma (APA ou ABNT), o curso e a instituição.</p></div>
-      <div class="passo"><div class="num">2</div><h3>Recebe o orçamento e o prazo</h3><p>Confirmamos o preço pelo número de páginas e o prazo de entrega (habitualmente 24 a 72 horas).</p></div>
-      <div class="passo"><div class="num">3</div><h3>Paga por M-Pesa ou e-Mola</h3><p>Depois da confirmação do pagamento, começamos a formatação do teu trabalho.</p></div>
-      <div class="passo"><div class="num">4</div><h3>Recebe o trabalho formatado</h3><p>Devolvemos o documento em Word e PDF, com capa, paginação no rodapé, citações, referências e sumário.</p></div>
+    <div id="painelTrabalho" class="painel-preco">
+      <div class="planos-grelha">
+        <div class="plano destaque">
+          <h3>Trabalho completo - Word (.docx)</h3>
+          <p class="valor">Desde MT 600</p>
+          <ul>
+            <li>Descarregar o Word completo e editável</li>
+            <li>Paginação no rodapé: capa sem número, pré-textuais em romana, texto em árabe</li>
+            <li>Código de acesso de uso único após confirmação do pagamento</li>
+            <li>Pagamento por M-Pesa ou e-Mola</li>
+          </ul>
+          <a class="btn btn-gold" href="#gerador-trabalho">Gerar e desbloquear</a>
+        </div>
+        <div class="plano">
+          <h3>Serviços por WhatsApp</h3>
+          <p class="valor">Sob consulta</p>
+          <ul>
+            <li>Revisão linguística e formatação do teu documento</li>
+            <li>Formatação APA/ABNT de monografias já escritas</li>
+            <li>Preparação de apresentações académicas</li>
+          </ul>
+          <a class="btn" style="border:2px solid var(--navy);color:var(--navy);background:#fff" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20um%20servi%C3%A7o%20acad%C3%A9mico%20por%20WhatsApp." target="_blank" rel="noopener">Pedir orçamento</a>
+          <a href="#planos" data-tab="formatacao" style="display:inline-block;margin-top:10px;font-size:14px;font-weight:700">Ver preços de formatação</a>
+        </div>
+      </div>
+      <table class="tabela-precos">
+        <thead><tr><th>Intervalo de páginas</th><th>Normal</th><th>Complexo (expandido)</th></tr></thead>
+        <tbody>
+          <tr><td>1-20 páginas</td><td>MT 600</td><td>MT 840</td></tr>
+          <tr><td>21-50 páginas</td><td>MT 1 000</td><td>MT 1 400</td></tr>
+          <tr><td>51-80 páginas</td><td>MT 1 800</td><td>MT 2 520</td></tr>
+          <tr><td>81-100 páginas</td><td>MT 2 800</td><td>MT 3 920</td></tr>
+          <tr><td>101-150 páginas</td><td>MT 4 200</td><td>MT 5 880</td></tr>
+        </tbody>
+      </table>
     </div>
-    <table class="tabela-precos">
-      <thead><tr><th>Intervalo de páginas</th><th>Normal</th><th>Complexo (tabelas, figuras e citações)</th></tr></thead>
-      <tbody>
-        <tr><td>1-20 páginas</td><td>MT 400</td><td>MT 560</td></tr>
-        <tr><td>21-50 páginas</td><td>MT 700</td><td>MT 980</td></tr>
-        <tr><td>51-80 páginas</td><td>MT 1 200</td><td>MT 1 680</td></tr>
-        <tr><td>81-100 páginas</td><td>MT 1 800</td><td>MT 2 520</td></tr>
-        <tr><td>101-150 páginas</td><td>MT 2 600</td><td>MT 3 640</td></tr>
-      </tbody>
-    </table>
-    <p class="vazio" style="margin-top:10px">Inclui: capa/folha de título, paginação no rodapé (capa sem número, pré-textuais em romana, texto em árabe), citações e referências APA ou ABNT, tabelas e figuras normalizadas e uma revisão de pequenos ajustes.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-      <a class="btn btn-gold" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20formatar%20o%20meu%20documento%20em%20APA%20ou%20ABNT.%20O%20meu%20trabalho%20tem%20cerca%20de%20___%20p%C3%A1ginas." target="_blank" rel="noopener">Enviar o meu documento</a>
-    </div>
-  </div>
-</section>
 
-<section id="ferramentas" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="titulo">Ferramentas académicas</h2>
-    <p class="sub">Ferramentas gratuitas para estudantes em Moçambique e domina a língua portuguesa.</p>
-    <div class="ferramentas-grelha">
-      <div class="ferramenta">
-        <h3>Gerador de trabalhos APA/ABNT</h3>
-        <p>Monografias, TCC e relatórios formatados em APA ou ABNT, com capa, capítulos numerados, referências e paginação no rodapé. <a href="#gerador-trabalho">Usar o gerador</a></p>
-      </div>
-      <div class="ferramenta">
-        <h3>Formatação ABNT</h3>
-        <p>Normas brasileiras ABNT - capa, sumário, citações e referências prontas, sem perderes horas no Word.</p>
-      </div>
-      <div class="ferramenta">
-        <h3>Formatação APA 7</h3>
-        <p>Folha de título, resumo, citações autor-data e referências em APA 7.ª edição, com paginação no rodapé.</p>
-      </div>
-      <div class="ferramenta">
-        <h3>Em português, inglês e francês</h3>
-        <p>Escolhe o idioma do site e o idioma do trabalho - títulos, capítulos e referências são gerados nesse idioma.</p>
+    <div id="painelFormatacao" class="painel-preco escondido">
+      <p class="sub">Já escreveste o trabalho? Envia o teu documento em Word e devolvemos formatado em APA ou ABNT, pronto a entregar.</p>
+      <p class="passos-formatacao"><span><b>1.</b> Envia o documento pelo WhatsApp</span><span><b>2.</b> Recebe o orçamento e o prazo</span><span><b>3.</b> Paga por M-Pesa ou e-Mola</span><span><b>4.</b> Recebe em Word e PDF</span></p>
+      <table class="tabela-precos">
+        <thead><tr><th>Intervalo de páginas</th><th>Normal</th><th>Complexo (tabelas, figuras e citações)</th></tr></thead>
+        <tbody>
+          <tr><td>1-20 páginas</td><td>MT 400</td><td>MT 560</td></tr>
+          <tr><td>21-50 páginas</td><td>MT 700</td><td>MT 980</td></tr>
+          <tr><td>51-80 páginas</td><td>MT 1 200</td><td>MT 1 680</td></tr>
+          <tr><td>81-100 páginas</td><td>MT 1 800</td><td>MT 2 520</td></tr>
+          <tr><td>101-150 páginas</td><td>MT 2 600</td><td>MT 3 640</td></tr>
+        </tbody>
+      </table>
+      <p class="vazio" style="margin-top:10px">Inclui: capa/folha de título, paginação no rodapé (capa sem número, pré-textuais em romana, texto em árabe), citações e referências APA ou ABNT, tabelas e figuras normalizadas e uma revisão de pequenos ajustes.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <a class="btn btn-gold" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20formatar%20o%20meu%20documento%20em%20APA%20ou%20ABNT.%20O%20meu%20trabalho%20tem%20cerca%20de%20___%20p%C3%A1ginas." target="_blank" rel="noopener">Enviar o meu documento</a>
       </div>
     </div>
   </div>
@@ -433,8 +391,7 @@
     <h2 class="titulo">Perguntas frequentes</h2>
     <p class="sub">Dúvidas comuns sobre a ferramenta.</p>
     <details><summary>Em que formato recebo o trabalho?</summary><p>O gerador descarrega um Word (.docx) editável no Microsoft Word, Google Docs e LibreOffice, já com capa/folha de título, capítulos numerados, citações, referências e apêndices formatados.</p></details>
-    <details><summary>A geração é imediata?</summary><p>Sim. Assim que preencher os campos e clicar em “Gerar trabalho completo”, a pré-visualização aparece na página. O Word completo pode ser descarregado depois de introduzir o código de acesso, no painel de pagamento acima.</p></details>
-    <details><summary>É grátis?</summary><p>A pré-visualização é gratuita. Para descarregar o trabalho completo em Word, o valor indicado no painel de pagamento deve ser pago por M-Pesa ou e-Mola; depois da confirmação, recebe um código de acesso de uso único. Para apoio por WhatsApp, use o botão verde.</p></details>
+    <details><summary>É grátis?</summary><p>A pré-visualização é gratuita e aparece assim que clicar em “Gerar trabalho completo”. Para descarregar o trabalho completo em Word, o valor indicado no painel de pagamento deve ser pago por M-Pesa ou e-Mola; depois da confirmação, recebe um código de acesso de uso único. Para apoio por WhatsApp, use o botão verde.</p></details>
     <details><summary>Vocês escrevem a monografia por mim?</summary><p>Não. A ferramenta organiza e formata a partir dos dados que você escreve; o conteúdo, as leituras e os resultados devem ser seus. Isto protege-o em caso de verificação pela instituição.</p></details>
     <div class="aviso" style="margin-top:18px">
       <b>Compromisso académico:</b> esta é uma ferramenta de estruturação e formatação. Não produzimos trabalhos para serem apresentados como autoria de outra pessoa.
@@ -449,8 +406,6 @@
     <div>Português · English · Français<br>Word · PDF</div>
   </div>
 </footer>
-
-<a class="whats-flutuante" href="https://wa.me/258849081440?text=Ol%C3%A1%20AcadMZ!%20Quero%20saber%20mais%20sobre%20os%20vossos%20produtos%20e%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a>
 
 <script>
 const WHATSAPP = "258849081440"; // Numero real do negocio (Moçambique, formato internacional sem +)
@@ -1048,7 +1003,7 @@ const TEXTOS_UI = {
     "A geração é imediata?":"Is generation instant?",
     "Sim. Assim que preencher os campos e clicar em “Gerar trabalho completo”, a pré-visualização aparece na página. O Word completo pode ser descarregado depois de introduzir o código de acesso, no painel de pagamento acima.":"Yes. As soon as you fill in the fields and click “Generate complete work”, the preview appears on the page. The complete Word file can be downloaded after entering the access code in the payment panel above.",
     "É grátis?":"Is it free?",
-    "A pré-visualização é gratuita. Para descarregar o trabalho completo em Word, o valor indicado no painel de pagamento deve ser pago por M-Pesa ou e-Mola; depois da confirmação, recebe um código de acesso de uso único. Para apoio por WhatsApp, use o botão verde.":"The preview is free. To download the complete work in Word, pay the amount shown in the payment panel by M-Pesa or e-Mola; after confirmation, you receive a single-use access code. For WhatsApp support, use the green button.",
+    "A pré-visualização é gratuita e aparece assim que clicar em “Gerar trabalho completo”. Para descarregar o trabalho completo em Word, o valor indicado no painel de pagamento deve ser pago por M-Pesa ou e-Mola; depois da confirmação, recebe um código de acesso de uso único. Para apoio por WhatsApp, use o botão verde.":"The preview is free and appears as soon as you click “Generate complete work”. To download the complete work in Word, pay the amount shown in the payment panel by M-Pesa or e-Mola; after confirmation, you receive a single-use access code. For WhatsApp support, use the green button.",
     "Vocês escrevem a monografia por mim?":"Do you write the monograph for me?",
     "Não. A ferramenta organiza e formata a partir dos dados que você escreve; o conteúdo, as leituras e os resultados devem ser seus. Isto protege-o em caso de verificação pela instituição.":"No. The tool organizes and formats based on the data you write; the content, readings and results must be yours. This protects you if the institution checks the work.",
     "Compromisso académico:":"Academic integrity commitment:",
@@ -1102,7 +1057,16 @@ const TEXTOS_UI = {
     "Complexo (tabelas, figuras e citações)":"Complex (tables, figures and citations)",
     "Inclui: capa/folha de título, paginação no rodapé (capa sem número, pré-textuais em romana, texto em árabe), citações e referências APA ou ABNT, tabelas e figuras normalizadas e uma revisão de pequenos ajustes.":"Includes: cover/title page, footer pagination (cover with no number, pre-textual pages in Roman, text in Arabic), APA or ABNT citations and references, standardised tables and figures, and one revision of minor adjustments.",
     "Enviar o meu documento":"Send my document",
-    "Ver preços de formatação":"See formatting prices"
+    "Ver preços de formatação":"See formatting prices",
+    "Ver preços":"See prices",
+    "Trabalho académico":"Academic work",
+    "Formatação de documento":"Document formatting",
+    "Preencha o tema e os tópicos":"Fill in the topic and the sections",
+    "Veja a pré-visualização grátis":"See the free preview",
+    "Descarregue o Word com o código de acesso":"Download the Word file with the access code",
+    "Envia o documento pelo WhatsApp":"Send the document via WhatsApp",
+    "Recebe em Word e PDF":"Delivered in Word and PDF",
+    "Escreva o tema, problema, objetivos, metodologia e tópicos - o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.":"Write the topic, problem, objectives, methodology and sections - the system builds the title page/cover, introduction, chapters, results, conclusion, references and appendices, already formatted (APA by default). Then add your own content, check the sources and submit."
   },
   fr: {
     "AcadMZ - Gerador de Trabalhos APA/ABNT":"AcadMZ - Générateur de travaux APA/ABNT",
@@ -1154,7 +1118,7 @@ const TEXTOS_UI = {
     "A geração é imediata?":"La génération est-elle immédiate ?",
     "Sim. Assim que preencher os campos e clicar em “Gerar trabalho completo”, a pré-visualização aparece na página. O Word completo pode ser descarregado depois de introduzir o código de acesso, no painel de pagamento acima.":"Oui. Dès que vous remplissez les champs et cliquez sur « Générer le travail complet », l'aperçu apparaît sur la page. Le fichier Word complet peut être téléchargé après saisie du code d'accès dans le panneau de paiement ci-dessus.",
     "É grátis?":"C'est gratuit ?",
-    "A pré-visualização é gratuita. Para descarregar o trabalho completo em Word, o valor indicado no painel de pagamento deve ser pago por M-Pesa ou e-Mola; depois da confirmação, recebe um código de acesso de uso único. Para apoio por WhatsApp, use o botão verde.":"L'aperçu est gratuit. Pour télécharger le travail complet en Word, payez le montant indiqué dans le panneau de paiement par M-Pesa ou e-Mola ; après confirmation, vous recevez un code d'accès à usage unique. Pour une aide par WhatsApp, utilisez le bouton vert.",
+    "A pré-visualização é gratuita e aparece assim que clicar em “Gerar trabalho completo”. Para descarregar o trabalho completo em Word, o valor indicado no painel de pagamento deve ser pago por M-Pesa ou e-Mola; depois da confirmação, recebe um código de acesso de uso único. Para apoio por WhatsApp, use o botão verde.":"L'aperçu est gratuit et apparaît dès que vous cliquez sur « Générer le travail complet ». Pour télécharger le travail complet en Word, payez le montant indiqué dans le panneau de paiement par M-Pesa ou e-Mola ; après confirmation, vous recevez un code d'accès à usage unique. Pour une aide par WhatsApp, utilisez le bouton vert.",
     "Vocês escrevem a monografia por mim?":"Vous écrivez la monographie pour moi ?",
     "Não. A ferramenta organiza e formata a partir dos dados que você escreve; o conteúdo, as leituras e os resultados devem ser seus. Isto protege-o em caso de verificação pela instituição.":"Non. L'outil organise et met en forme à partir des données que vous écrivez ; le contenu, les lectures et les résultats doivent être les vôtres. Cela vous protège en cas de vérification par l'institution.",
     "Compromisso académico:":"Engagement académique :",
@@ -1208,7 +1172,16 @@ const TEXTOS_UI = {
     "Complexo (tabelas, figuras e citações)":"Complexe (tableaux, figures et citations)",
     "Inclui: capa/folha de título, paginação no rodapé (capa sem número, pré-textuais em romana, texto em árabe), citações e referências APA ou ABNT, tabelas e figuras normalizadas e uma revisão de pequenos ajustes.":"Comprend : couverture/page de titre, pagination en pied de page (couverture sans numéro, éléments pré-textuels en romain, texte en arabe), citations et références APA ou ABNT, tableaux et figures normalisés et une révision de petits ajustements.",
     "Enviar o meu documento":"Envoyer mon document",
-    "Ver preços de formatação":"Voir les prix de mise en forme"
+    "Ver preços de formatação":"Voir les prix de mise en forme",
+    "Ver preços":"Voir les prix",
+    "Trabalho académico":"Travail académique",
+    "Formatação de documento":"Mise en forme de document",
+    "Preencha o tema e os tópicos":"Renseignez le thème et les sections",
+    "Veja a pré-visualização grátis":"Voir l'aperçu gratuit",
+    "Descarregue o Word com o código de acesso":"Téléchargez le Word avec le code d'accès",
+    "Envia o documento pelo WhatsApp":"Envoyez le document par WhatsApp",
+    "Recebe em Word e PDF":"Livré en Word et PDF",
+    "Escreva o tema, problema, objetivos, metodologia e tópicos - o sistema monta a folha de título/capa, introdução, capítulos, resultados, conclusão, referências e apêndices já formatados (APA por defeito). Depois entre com o seu conteúdo, verifique as fontes e entregue.":"Rédigez le thème, le problème, les objectifs, la méthodologie et les sections - le système monte la page de titre/couverture, l'introduction, les chapitres, les résultats, la conclusion, les références et les annexes déjà formatés (APA par défaut). Ajoutez ensuite votre contenu, vérifiez les sources et remettez."
   }
 };
 const PLACEHOLDERS_UI = {
@@ -1265,6 +1238,31 @@ function traduzirOpcoes(){
     o.textContent = t;
   });
 }
+/* Abas de preços: Trabalho académico / Formatação de documento */
+function ativarAbaPreco(nome){
+  const fmt = nome === "formatacao";
+  const pt = document.getElementById("painelTrabalho"), pf = document.getElementById("painelFormatacao");
+  const bt = document.getElementById("abaTrabalho"), bf = document.getElementById("abaFormatacao");
+  if (!pt || !pf || !bt || !bf) return;
+  pt.classList.toggle("escondido", fmt);
+  pf.classList.toggle("escondido", !fmt);
+  bt.classList.toggle("ativa", !fmt);
+  bf.classList.toggle("ativa", fmt);
+  bt.setAttribute("aria-selected", fmt ? "false" : "true");
+  bf.setAttribute("aria-selected", fmt ? "true" : "false");
+}
+document.querySelectorAll(".aba-preco").forEach(b=>b.addEventListener("click", ()=>ativarAbaPreco(b.id === "abaFormatacao" ? "formatacao" : "trabalho")));
+document.querySelectorAll('a[data-tab="formatacao"]').forEach(a=>a.addEventListener("click", ()=>ativarAbaPreco("formatacao")));
+function abrirFormatacaoPorHash(){
+  if (location.hash === "#formatacao") {
+    ativarAbaPreco("formatacao");
+    const sec = document.getElementById("planos");
+    if (sec) sec.scrollIntoView();
+  }
+}
+abrirFormatacaoPorHash();
+window.addEventListener("hashchange", abrirFormatacaoPorHash);
+
 function aplicarIdioma(lang){
   idiomaSiteAtual = ["pt","en","fr"].includes(lang) ? lang : "pt";
   try { localStorage.setItem("acadmz_idioma_site", idiomaSiteAtual); } catch(e) {}
