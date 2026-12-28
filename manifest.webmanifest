@@ -1,7 +1,7 @@
 {
-  "name": "AcadMZ - Modelos e Formatação Académica APA/ABNT",
+  "name": "AcadMZ - Gerador de Trabalhos APA/ABNT",
   "short_name": "AcadMZ",
-  "description": "Modelos Word APA/ABNT, formatação e revisão académica. Peça pelo WhatsApp.",
+  "description": "Gerador de trabalhos APA/ABNT em Word. Pré-visualize grátis; descarregue o completo por M-Pesa ou e-Mola.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
