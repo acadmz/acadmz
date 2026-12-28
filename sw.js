@@ -1,4 +1,4 @@
-const CACHE = "acadmz-v3";
+const CACHE = "acadmz-v4";
 const ASSETS = [
   "./",
   "./index.html",
